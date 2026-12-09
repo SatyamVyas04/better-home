@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.0](https://github.com/SatyamVyas04/better-home/compare/v2.1.0...v2.2.0) (2026-12-09)
+
+### Features
+
+* use WXT for building the extension ([fa61e1e](https://github.com/SatyamVyas04/better-home/commit/fa61e1e69d8a378714efc3b228e32e114e75d245))
+
+### Bug Fixes
+
+* **todo:** scope action buttons to focus-visible ([8421b87](https://github.com/SatyamVyas04/better-home/commit/8421b877de8e95e147c98b6ddeecae7f4b78e8ac))
+
+### Performance Improvements
+
+* **storage:** drop storage echoes and avoid re-renders in useLocalStorage ([20c76db](https://github.com/SatyamVyas04/better-home/commit/20c76dbf21af3563ab60fbce2741b2ecfb656688))
+
 ## [2.1.0](https://github.com/SatyamVyas04/better-home/compare/v2.0.3...v2.1.0) (2026-08-29)
 
 ### Features
