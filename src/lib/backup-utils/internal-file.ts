@@ -60,14 +60,14 @@ export async function ensureReadWritePermission(
     }
 
     if (!requestIfNeeded) {
-      return currentPermission as BackupFilePermissionState;
+      return currentPermission;
     }
 
     const requestedPermission = await fileHandle.requestPermission({
       mode: "readwrite",
     });
 
-    return requestedPermission as BackupFilePermissionState;
+    return requestedPermission;
   } catch {
     return "denied";
   }
@@ -89,7 +89,7 @@ export async function requestPermissionImmediately(
     const permission = await fileHandle.requestPermission({
       mode: "readwrite",
     });
-    return permission as BackupFilePermissionState;
+    return permission;
   } catch {
     return "denied";
   }
@@ -127,12 +127,12 @@ export async function proactivelyRequestPermissionForSavedHandle(
       });
 
       return {
-        permissionState: requestedPermission as BackupFilePermissionState,
+        permissionState: requestedPermission,
         wasSuccessful: requestedPermission === "granted",
       };
     } catch {
       return {
-        permissionState: currentPermission as BackupFilePermissionState,
+        permissionState: currentPermission,
         wasSuccessful: false,
       };
     }
@@ -307,8 +307,7 @@ export async function writeBackupToConfiguredFile(
   },
   updateBackupStatus: UpdateBackupStatusFn
 ): Promise<boolean> {
-  const fileHandle =
-    (await readPrimaryBackupFileHandle()) as PermissionCapableFileHandle | null;
+  const fileHandle = await readPrimaryBackupFileHandle();
 
   if (!fileHandle) {
     return false;

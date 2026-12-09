@@ -13,7 +13,6 @@ import {
 import { QUOTE_POOLS } from "@/constants/quotes";
 import type {
   DefaultQuoteRecord,
-  QuoteEntry,
   QuoteSourceRecord,
   ResolvedQuoteEntry,
 } from "@/types/quotes";
@@ -243,8 +242,10 @@ function isDefaultQuoteRecord(
   quoteRecord: QuoteSourceRecord
 ): quoteRecord is DefaultQuoteRecord {
   return (
-    typeof (quoteRecord as DefaultQuoteRecord).quote === "string" &&
-    typeof (quoteRecord as DefaultQuoteRecord).author === "string"
+    "quote" in quoteRecord &&
+    typeof quoteRecord.quote === "string" &&
+    "author" in quoteRecord &&
+    typeof quoteRecord.author === "string"
   );
 }
 
@@ -254,12 +255,12 @@ function normalizeQuoteRecord(
 ): ResolvedQuoteEntry | null {
   const text = isDefaultQuoteRecord(quoteRecord)
     ? quoteRecord.quote
-    : (quoteRecord as QuoteEntry).text;
+    : quoteRecord.text;
   const attribution = isDefaultQuoteRecord(quoteRecord)
     ? quoteRecord.author
-    : (quoteRecord as QuoteEntry).attribution;
+    : quoteRecord.attribution;
   const normalizedHighlightKeywords = normalizeHighlightKeywords(
-    (quoteRecord as QuoteEntry).highlightKeywords
+    quoteRecord.highlightKeywords
   );
 
   const normalizedText = trimQuoteText(text ?? "");

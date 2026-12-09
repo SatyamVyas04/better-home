@@ -65,7 +65,7 @@ export async function readPrimaryBackupFileHandle(): Promise<FileSystemFileHandl
       const result = request.result;
 
       if (result && typeof result === "object") {
-        resolve(result as FileSystemFileHandle);
+        resolve(result);
       } else {
         resolve(null);
       }

@@ -137,9 +137,12 @@ const ScrollArea = React.forwardRef<
             <ScrollAreaPrimitive.Viewport
               className={cn("size-full rounded-[inherit]", viewportClassName)}
               data-slot="scroll-area-viewport"
+              disableImplicitContentElement
               ref={viewportRef}
             >
-              {children}
+              <ScrollAreaPrimitive.Content>
+                {children}
+              </ScrollAreaPrimitive.Content>
             </ScrollAreaPrimitive.Viewport>
 
             {maskHeight > 0 && (

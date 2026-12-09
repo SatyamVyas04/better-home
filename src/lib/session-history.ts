@@ -236,9 +236,7 @@ async function applyUserIntentSnapshot(
   suppressMutationCapture = true;
 
   try {
-    const snapshotKeys = Object.keys(snapshot) as UserIntentStorageKey[];
-
-    for (const key of snapshotKeys) {
+    for (const key of Object.keys(snapshot)) {
       if (!isUserIntentStorageKey(key)) {
         continue;
       }
@@ -299,8 +297,8 @@ function parseSessionCheckpoint(rawValue: unknown): SessionCheckpoint | null {
     closedAt,
     actionCount,
     changedKeys: normalizedChangedKeys,
-    before: before as UserIntentSnapshot,
-    after: after as UserIntentSnapshot,
+    before,
+    after,
   };
 }
 
@@ -334,7 +332,7 @@ function parseSessionRestoreUndoState(
       checkpointClosedAt,
       checkpointId,
       restoredAt,
-      snapshot: snapshot as UserIntentSnapshot,
+      snapshot,
     };
   } catch {
     return null;
@@ -390,8 +388,8 @@ async function readSessionActionJournal(): Promise<SessionActionJournal | null> 
         id,
         label,
         createdAt,
-        before: before as UserIntentSnapshot,
-        after: after as UserIntentSnapshot,
+        before,
+        after,
       });
     }
 
@@ -654,14 +652,12 @@ export function captureUserIntentMutation(
     return;
   }
 
-  const typedKey = key as UserIntentStorageKey;
-
-  if (!(typedKey in activeAction.before)) {
-    activeAction.before[typedKey] = cloneValue(beforeValue);
+  if (!(key in activeAction.before)) {
+    activeAction.before[key] = cloneValue(beforeValue);
   }
 
-  activeAction.after[typedKey] = cloneValue(afterValue);
-  activeAction.touchedKeys.add(typedKey);
+  activeAction.after[key] = cloneValue(afterValue);
+  activeAction.touchedKeys.add(key);
 }
 
 export function getUndoRedoState(): { canUndo: boolean; canRedo: boolean } {

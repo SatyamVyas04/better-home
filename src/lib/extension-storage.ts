@@ -1,4 +1,5 @@
 import { storage } from "@wxt-dev/storage";
+import { browser } from "wxt/browser";
 import {
   CHANGELOG_LAST_SEEN_VERSION_KEY,
   FEEDBACK_PROMPT_STATE_KEY,
@@ -8,41 +9,13 @@ import {
 
 export { storage } from "@wxt-dev/storage";
 
-interface ChromeStorageChange {
-  newValue?: unknown;
-  oldValue?: unknown;
-}
-
-type ChromeStorageChanges = Record<string, ChromeStorageChange>;
-type ChromeStorageListener = (
-  changes: ChromeStorageChanges,
-  areaName: string
-) => void;
+type ChromeStorageListener = Parameters<
+  typeof browser.storage.onChanged.addListener
+>[0];
 type AppStorageListener = (key: string, value: string | null) => void;
 
 const APP_STORAGE_UPDATED_EVENT = "better-home:storage-updated";
 const pendingChromeWrites = new Set<Promise<unknown>>();
-
-interface ChromeStorageArea {
-  get(
-    keys: string[] | string | Record<string, unknown> | null,
-    callback: (items: Record<string, unknown>) => void
-  ): void;
-  remove(keys: string[] | string, callback?: () => void): void;
-  set(items: Record<string, unknown>, callback?: () => void): void;
-}
-
-interface ChromeStorageAPI {
-  local?: ChromeStorageArea;
-  onChanged?: {
-    addListener: (listener: ChromeStorageListener) => void;
-    removeListener: (listener: ChromeStorageListener) => void;
-  };
-}
-
-declare const chrome: {
-  storage?: ChromeStorageAPI;
-};
 
 export const APP_VERSION = "2.1.0";
 
@@ -63,12 +36,8 @@ export interface FeedbackPromptState {
 
 let cachedMigrationState: StorageMigrationState | null = null;
 
-function getChromeStorageAPI(): ChromeStorageAPI | null {
-  if (typeof chrome === "undefined") {
-    return null;
-  }
-
-  return chrome.storage ?? null;
+function getChromeStorageAPI() {
+  return browser?.storage ?? null;
 }
 
 function trackPendingChromeWrite<T>(writePromise: Promise<T>): Promise<T> {

@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/39b9ee4d-2ef4-41a9-99c7-2e432873db2d
 
 [![Version](https://img.shields.io/badge/version-2.1.0-blue?style=flat-square)](https://github.com/SatyamVyas04/better-home/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![WXT](https://img.shields.io/badge/WXT-0.21-FF5A54?style=flat-square&logo=wxt&logoColor=white)](https://wxt.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -203,12 +203,12 @@ bun install
 <details>
 <summary><strong>Motion / Framer-motion import errors</strong></summary>
 
-This project uses `motion` (v14). If you see bundler errors about missing exports:
+This project uses `motion` (v15). If you see bundler errors about missing exports:
 
 ```bash
 # Remove conflicting packages and reinstall motion
 bun remove framer-motion
-bun add motion@14
+bun add motion@15
 ```
 
 Then verify imports use:
@@ -303,7 +303,7 @@ Extension storage can behave differently in certain scenarios.
 |------------|---------|
 | [WXT](https://wxt.dev) | Next-Gen Web Extension Framework & Manifest V3 bundler |
 | [React 19](https://react.dev) | UI Framework |
-| [TypeScript 6](https://www.typescriptlang.org) | Type safety |
+| [TypeScript 7](https://www.typescriptlang.org) | Type safety |
 | [Vite 7](https://vite.dev) | Lightning-fast bundler |
 | [Tailwind CSS 4](https://tailwindcss.com) | Utility-first styling |
 | [shadcn/ui](https://ui.shadcn.com) | Accessible, beautiful components |

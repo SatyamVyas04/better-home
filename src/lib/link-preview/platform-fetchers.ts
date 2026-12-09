@@ -29,9 +29,10 @@ const extractYouTubeShortDescription = (html: string): string => {
   }
 
   try {
-    return getNonEmptyString(
-      JSON.parse(`"${encodedDescription}"`) as string
-    ).replace(/\s+/g, " ");
+    return getNonEmptyString(JSON.parse(`"${encodedDescription}"`)).replace(
+      /\s+/g,
+      " "
+    );
   } catch {
     return "";
   }

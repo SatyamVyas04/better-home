@@ -1,9 +1,6 @@
 import { useEffect } from "react";
 import { readPrimaryBackupFileHandle } from "@/lib/backup-file-handle-store";
-import {
-  type PermissionCapableFileHandle,
-  proactivelyRequestPermissionForSavedHandle,
-} from "@/lib/backup-utils/internal-file";
+import { proactivelyRequestPermissionForSavedHandle } from "@/lib/backup-utils/internal-file";
 
 /**
  * Hook that proactively requests file permissions on app initialization.
@@ -28,9 +25,8 @@ export function useBackupPermissionsInit(): void {
         }
 
         // Attempt to proactively request permissions for the saved handle
-        const result = await proactivelyRequestPermissionForSavedHandle(
-          fileHandle as PermissionCapableFileHandle
-        );
+        const result =
+          await proactivelyRequestPermissionForSavedHandle(fileHandle);
 
         // Log for debugging purposes (can be helpful when diagnosing browser-specific issues)
         if (!result.wasSuccessful) {
