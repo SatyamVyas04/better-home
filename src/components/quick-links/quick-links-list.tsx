@@ -27,7 +27,7 @@ import {
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { PreviewFallbackMedia } from "@/components/quick-links/preview-fallback-media";
 import { Button } from "@/components/ui/button";
@@ -264,7 +264,7 @@ function SortableCompactCard({
   );
 
   return (
-    <motion.div
+    <m.div
       animate={{ filter: "blur(0px)", opacity: 1, scale: 1, y: 0 }}
       exit={{ filter: "blur(3px)", opacity: 0, scale: 0.95, y: 6 }}
       initial={{ filter: "blur(3px)", opacity: 0, scale: 0.95, y: 8 }}
@@ -288,7 +288,7 @@ function SortableCompactCard({
           previewImageUrl={previewImageUrl}
         />
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -314,7 +314,7 @@ function SortableListItem({
   };
 
   return (
-    <motion.div
+    <m.div
       animate={{ filter: "blur(0px)", opacity: 1, scale: 1, x: 0 }}
       className="relative"
       exit={{ filter: "blur(4px)", opacity: 0, scale: 0.95, x: 10 }}
@@ -367,7 +367,7 @@ function SortableListItem({
           </Button>
         </a>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -406,7 +406,7 @@ function SortableIconItem({
   };
 
   return (
-    <motion.div
+    <m.div
       animate={{ filter: "blur(0px)", opacity: 1, scale: 1 }}
       className="relative"
       exit={{ filter: "blur(4px)", opacity: 0, scale: 0.9 }}
@@ -489,7 +489,7 @@ function SortableIconItem({
           </button>
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -643,7 +643,7 @@ export function QuickLinksList({
                   />
                 ))}
                 {items.length === 0 ? (
-                  <motion.div
+                  <m.div
                     animate={{ opacity: 1 }}
                     className="flex flex-1 items-center justify-center py-8"
                     exit={{ opacity: 0 }}
@@ -654,7 +654,7 @@ export function QuickLinksList({
                     <p className="text-muted-foreground text-xs lowercase">
                       no links saved
                     </p>
-                  </motion.div>
+                  </m.div>
                 ) : null}
               </AnimatePresence>
             </div>
@@ -679,7 +679,7 @@ export function QuickLinksList({
                   />
                 ))}
                 {items.length === 0 ? (
-                  <motion.div
+                  <m.div
                     animate={{ opacity: 1 }}
                     className="col-span-full flex h-8 items-center justify-center"
                     exit={{ opacity: 0 }}
@@ -690,7 +690,7 @@ export function QuickLinksList({
                     <p className="text-muted-foreground text-xs lowercase">
                       no links saved
                     </p>
-                  </motion.div>
+                  </m.div>
                 ) : null}
               </AnimatePresence>
             </div>
@@ -714,7 +714,7 @@ export function QuickLinksList({
                       />
                     ))}
                     {items.length === 0 ? (
-                      <motion.div
+                      <m.div
                         animate={{ opacity: 1 }}
                         className="flex flex-1 items-center justify-center py-8"
                         exit={{ opacity: 0 }}
@@ -725,7 +725,7 @@ export function QuickLinksList({
                         <p className="text-muted-foreground text-xs lowercase">
                           no links saved
                         </p>
-                      </motion.div>
+                      </m.div>
                     ) : null}
                   </AnimatePresence>
                 </div>
@@ -751,7 +751,7 @@ export function QuickLinksList({
                       />
                     ))}
                     {items.length === 0 ? (
-                      <motion.div
+                      <m.div
                         animate={{ opacity: 1 }}
                         className="col-span-full flex h-20 items-center justify-center"
                         exit={{ opacity: 0 }}
@@ -762,7 +762,7 @@ export function QuickLinksList({
                         <p className="text-muted-foreground text-xs lowercase">
                           no links saved
                         </p>
-                      </motion.div>
+                      </m.div>
                     ) : null}
                   </AnimatePresence>
                 </div>

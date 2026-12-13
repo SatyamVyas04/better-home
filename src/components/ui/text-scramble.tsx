@@ -1,5 +1,5 @@
 "use client";
-import { type MotionProps, motion, useReducedMotion } from "motion/react";
+import { type MotionProps, m, useReducedMotion } from "motion/react";
 import { type JSX, useEffect, useMemo, useRef, useState } from "react";
 
 export type TextScrambleProps = {
@@ -28,7 +28,7 @@ export function TextScramble({
   ...props
 }: TextScrambleProps) {
   const MotionComponent = useMemo(
-    () => motion.create(Component as keyof JSX.IntrinsicElements),
+    () => m.create(Component as keyof JSX.IntrinsicElements),
     [Component]
   );
   const prefersReducedMotion = useReducedMotion();

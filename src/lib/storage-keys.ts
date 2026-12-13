@@ -39,6 +39,7 @@ export const STORAGE_MIGRATION_KEY = "better-home-storage-migration";
 export const CHANGELOG_LAST_SEEN_VERSION_KEY =
   "better-home-changelog-last-seen-version";
 export const FEEDBACK_PROMPT_STATE_KEY = "better-home-feedback-prompt-state";
+export const FOCUS_TIMER_STORAGE_KEY = "better-home-focus-timer";
 
 export const STORAGE_KEY_PREFIXES = ["better-home-", "mood-calendar-"] as const;
 
@@ -58,6 +59,7 @@ export const KNOWN_APP_STORAGE_KEYS = [
   STORAGE_MIGRATION_KEY,
   CHANGELOG_LAST_SEEN_VERSION_KEY,
   FEEDBACK_PROMPT_STATE_KEY,
+  FOCUS_TIMER_STORAGE_KEY,
 ] as const;
 
 export const CLEARABLE_CACHE_STORAGE_KEYS = [

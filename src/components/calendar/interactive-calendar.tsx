@@ -7,7 +7,7 @@ import {
   IconLetterS,
   IconNavigation,
 } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -194,7 +194,7 @@ export function InteractiveCalendar({ className }: InteractiveCalendarProps) {
 
         <CardContent className="relative flex h-full flex-1 flex-col gap-1.5 overflow-auto px-3">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               animate={{ filter: "blur(0px)", opacity: 1 }}
               className={cn(
                 "flex h-full w-full scale-90 flex-col content-start items-center justify-start justify-items-center md:grid",
@@ -227,7 +227,7 @@ export function InteractiveCalendar({ className }: InteractiveCalendarProps) {
                   />
                 );
               })}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </CardContent>
 

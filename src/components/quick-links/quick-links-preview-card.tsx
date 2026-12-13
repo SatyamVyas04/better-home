@@ -1,5 +1,5 @@
 import { IconLoader2 } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { PreviewFallbackMedia } from "@/components/quick-links/preview-fallback-media";
 import { Card } from "@/components/ui/card";
 import {
@@ -29,7 +29,7 @@ export function QuickLinksPreviewCard({
   return (
     <AnimatePresence>
       {floatingPreviewEnabled && activePreviewLink ? (
-        <motion.div
+        <m.div
           animate={{
             opacity: 1,
             scale: 1,
@@ -63,7 +63,7 @@ export function QuickLinksPreviewCard({
               initial={false}
               mode="sync"
             >
-              <motion.div
+              <m.div
                 animate="center"
                 className="absolute inset-0 flex min-h-0 flex-col"
                 custom={previewContentDirection}
@@ -117,10 +117,10 @@ export function QuickLinksPreviewCard({
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </Card>
-        </motion.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

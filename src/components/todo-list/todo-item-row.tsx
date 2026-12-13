@@ -6,7 +6,7 @@ import {
   IconStarFilled,
   IconTrash,
 } from "@tabler/icons-react";
-import { AnimatePresence, motion, Reorder } from "motion/react";
+import { AnimatePresence, m, Reorder } from "motion/react";
 import type React from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -197,7 +197,7 @@ export function TodoItemRow({
             <div className="group/actions ml-auto flex items-center gap-1 pl-1">
               <AnimatePresence mode="wait">
                 {todo.important ? (
-                  <motion.button
+                  <m.button
                     animate={{ filter: "blur(0px)", opacity: 1, scale: 1 }}
                     aria-label="Unmark important"
                     className="relative -my-0.75 flex size-6 translate-x-6 transform items-center justify-center rounded-sm transition-transform group-has-focus-visible/actions:translate-x-0 group-hover:translate-x-0 group-active:translate-x-0 focus-visible:translate-x-0 hover:bg-accent/50"
@@ -209,7 +209,7 @@ export function TodoItemRow({
                     type="button"
                   >
                     <IconStarFilled className="size-3.5 text-yellow-500" />
-                  </motion.button>
+                  </m.button>
                 ) : (
                   <Button
                     aria-label="Mark important"
@@ -264,7 +264,7 @@ export function TodoItemRow({
           </div>
           <AnimatePresence mode="wait">
             {todoGroup && todoGroupColor && (
-              <motion.div
+              <m.div
                 animate={{
                   filter: "blur(0px)",
                   opacity: 1,
@@ -306,7 +306,7 @@ export function TodoItemRow({
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </Reorder.Item>

@@ -9,7 +9,7 @@ import {
   IconTrash,
   IconUsersGroup,
 } from "@tabler/icons-react";
-import { AnimatePresence, motion, Reorder } from "motion/react";
+import { AnimatePresence, m, Reorder } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -233,7 +233,7 @@ export function TodoList({ fullSize = false }: TodoListProps) {
                           </button>
                           <AnimatePresence initial={false}>
                             {!isCollapsed && (
-                              <motion.div
+                              <m.div
                                 animate={{ height: "auto", opacity: 1 }}
                                 className="overflow-hidden"
                                 exit={{ height: 0, opacity: 0 }}
@@ -253,7 +253,7 @@ export function TodoList({ fullSize = false }: TodoListProps) {
                                     {section.todos.map(renderTodoItem)}
                                   </AnimatePresence>
                                 </Reorder.Group>
-                              </motion.div>
+                              </m.div>
                             )}
                           </AnimatePresence>
                         </div>
@@ -271,7 +271,7 @@ export function TodoList({ fullSize = false }: TodoListProps) {
                     <AnimatePresence mode="popLayout">
                       {displayedTodos.map(renderTodoItem)}
                       {displayedTodos.length === 0 && (
-                        <motion.div
+                        <m.div
                           animate={{ opacity: 1 }}
                           className="flex flex-1 items-center justify-center py-8"
                           exit={{ opacity: 0 }}
@@ -284,7 +284,7 @@ export function TodoList({ fullSize = false }: TodoListProps) {
                               ? "no matching tasks"
                               : "no tasks yet"}
                           </p>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </Reorder.Group>

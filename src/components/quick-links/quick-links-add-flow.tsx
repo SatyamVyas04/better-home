@@ -1,5 +1,5 @@
 import { IconCheck, IconPlus } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { OverlappingLabelInput } from "@/components/ui/overlapping-label-input";
 import { UnicodeSpinner } from "@/components/ui/unicode-spinner";
@@ -19,7 +19,7 @@ export function QuickLinksAddFlow({
 }: QuickLinksAddFlowProps) {
   return (
     <div className="relative h-10 overflow-y-visible rounded-md">
-      <motion.div
+      <m.div
         animate={{
           opacity: controller.isUrlEntryStage ? 1 : 0,
           x: controller.isUrlEntryStage ? "0%" : "-105%",
@@ -55,9 +55,9 @@ export function QuickLinksAddFlow({
           <IconPlus className="size-4" />
           <span className="sr-only">Fetch title</span>
         </Button>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         animate={{
           opacity: controller.isUrlEntryStage ? 0 : 1,
           x: controller.isUrlEntryStage ? "105%" : "0%",
@@ -108,7 +108,7 @@ export function QuickLinksAddFlow({
         >
           {controller.isTitleLoadingStage ? (
             <UnicodeSpinner
-              className="inline-flex w-4 justify-center font-mono text-[11px] leading-none"
+              className="inline-flex w-4 justify-center text-[11px] leading-none"
               isActive={controller.isTitleLoadingStage}
               name="diagswipe"
             />
@@ -117,7 +117,7 @@ export function QuickLinksAddFlow({
           )}
           <span className="sr-only">{controller.primaryButtonLabel}</span>
         </Button>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

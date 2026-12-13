@@ -225,7 +225,7 @@ function SetupTabContent({
                         File System Access API
                       </span>{" "}
                       in{" "}
-                      <span className="font-mono underline">
+                      <span className="underline">
                         brave://flags/#file-system-access-api
                       </span>
                       , or use Save now to download a backup manually.
@@ -712,11 +712,11 @@ export function BackupWidget() {
         >
           <span
             aria-hidden="true"
-            className={`inline-flex w-8 shrink-0 items-center justify-start py-1 text-center font-mono text-[14px] tabular-nums leading-none ${backupStatusTone}`}
+            className={`inline-flex w-8 shrink-0 items-center justify-start py-1 text-center text-[14px] tabular-nums leading-none ${backupStatusTone}`}
           >
             <UnicodeSpinner name={footerLoaderName} />
           </span>
-          <span className="min-w-[7ch] py-0.5 text-left font-mono font-semibold text-[11px]">
+          <span className="min-w-[7ch] py-0.5 text-left font-semibold text-[11px]">
             {backupDisplayText}
           </span>
         </Button>

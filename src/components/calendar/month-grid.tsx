@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useMemo } from "react";
 import {
   CELL_FONT_SIZE,
@@ -57,7 +57,7 @@ export function MonthGrid({
   const svgHeight = 7 * (cellSize + cellGap) + SVG_HEIGHT_PADDING;
 
   return (
-    <motion.div
+    <m.div
       animate={{
         filter: "blur(0px)",
         opacity: 1,
@@ -133,7 +133,7 @@ export function MonthGrid({
                 />
 
                 {isToday && (
-                  <motion.rect
+                  <m.rect
                     animate={{ opacity: [0.1, 1, 0.1] }}
                     className="pointer-events-none text-foreground shadow-sm-foreground"
                     fill="none"
@@ -185,6 +185,6 @@ export function MonthGrid({
           {month.name}
         </text>
       </svg>
-    </motion.div>
+    </m.div>
   );
 }

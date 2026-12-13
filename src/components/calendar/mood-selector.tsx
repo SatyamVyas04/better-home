@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,7 @@ export function MoodSelector({
           }}
         >
           <AnimatePresence mode="wait">
-            <motion.span
+            <m.span
               animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
               exit={{ filter: "blur(4px)", opacity: 0, y: -5 }}
               initial={{ filter: "blur(4px)", opacity: 0, y: 5 }}
@@ -68,7 +68,7 @@ export function MoodSelector({
               transition={{ duration: 0.2 }}
             >
               {activeMood ? MOOD_COLORS[activeMood].label : "select mood"}
-            </motion.span>
+            </m.span>
           </AnimatePresence>
         </div>
       </div>

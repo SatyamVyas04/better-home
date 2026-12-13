@@ -8,7 +8,11 @@ import {
   IconMessageReport,
   IconRefresh,
 } from "@tabler/icons-react";
-import { MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
+
+const loadMotionFeatures = () =>
+  import("motion/react").then((mod) => mod.domAnimation);
+
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -357,11 +361,13 @@ function PopupInner() {
 
 function PopupApp() {
   return (
-    <MotionConfig reducedMotion="user">
-      <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-        <PopupInner />
-      </ThemeProvider>
-    </MotionConfig>
+    <LazyMotion features={loadMotionFeatures} strict>
+      <MotionConfig reducedMotion="user">
+        <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+          <PopupInner />
+        </ThemeProvider>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

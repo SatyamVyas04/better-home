@@ -1,5 +1,5 @@
 import { IconBlockquote } from "@tabler/icons-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
   createContext,
@@ -562,7 +562,7 @@ function AnimatedQuoteText({
 
           return (
             <span className="relative inline-block" key={tokenKey}>
-              <motion.span
+              <m.span
                 animate={{
                   scaleX: [0, 1.03, 0.97],
                   skewX: ["0deg", "-17.5deg", "-15deg"],
@@ -586,7 +586,7 @@ function AnimatedQuoteText({
         }
 
         return (
-          <motion.span
+          <m.span
             animate={{
               color: [
                 "hsl(var(--foreground) / 0.45)",
@@ -612,7 +612,7 @@ function AnimatedQuoteText({
             }}
           >
             {token}
-          </motion.span>
+          </m.span>
         );
       })}
     </p>
@@ -748,7 +748,7 @@ export function FooterQuote() {
 
         <div className="min-w-0 flex-1 px-1 py-1">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               animate={{
                 filter: "blur(0px)",
                 opacity: 1,
@@ -786,7 +786,7 @@ export function FooterQuote() {
                 className="relative min-w-0 flex-1 will-change-contents"
               >
                 <AnimatedQuoteText
-                  className="line-clamp-1 h-3.5! min-w-0 flex-1 -translate-y-1.25 overflow-visible font-mono text-[12px] text-foreground leading-6"
+                  className="line-clamp-1 h-3.5! min-w-0 flex-1 -translate-y-1.25 overflow-visible text-[12px] text-foreground leading-6"
                   highlightKeywords={activeQuote.highlightKeywords}
                   quoteDurationMs={quoteDurationMs}
                   quoteText={activeQuote.text}
@@ -801,7 +801,7 @@ export function FooterQuote() {
               </div>
 
               <span className="sr-only">{fullQuoteWithAttribution}</span>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>
