@@ -707,7 +707,7 @@
 /* Fonts */
 @font-face {
   font-family: "ApercuMono";
-  src: url("/fonts/ApercuMono.ttf") format("truetype");
+  src: url("/fonts/ApercuMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -715,7 +715,7 @@
 
 @font-face {
   font-family: "DMMono";
-  src: url("/fonts/DMMono.ttf") format("truetype");
+  src: url("/fonts/DMMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -723,7 +723,7 @@
 
 @font-face {
   font-family: "GeistMono";
-  src: url("/fonts/GeistMono.ttf") format("truetype");
+  src: url("/fonts/GeistMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -731,7 +731,7 @@
 
 @font-face {
   font-family: "IBMPlexMono";
-  src: url("/fonts/IBMPlexMono.ttf") format("truetype");
+  src: url("/fonts/IBMPlexMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -739,7 +739,7 @@
 
 @font-face {
   font-family: "Inconsolata";
-  src: url("/fonts/Inconsolata.ttf") format("truetype");
+  src: url("/fonts/Inconsolata.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -747,7 +747,7 @@
 
 @font-face {
   font-family: "JetBrainsMono";
-  src: url("/fonts/JetBrainsMono.ttf") format("truetype");
+  src: url("/fonts/JetBrainsMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -755,7 +755,7 @@
 
 @font-face {
   font-family: "RobotoMono";
-  src: url("/fonts/RobotoMono.ttf") format("truetype");
+  src: url("/fonts/RobotoMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -763,7 +763,7 @@
 
 @font-face {
   font-family: "SpaceMono";
-  src: url("/fonts/SpaceMono.ttf") format("truetype");
+  src: url("/fonts/SpaceMono.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;

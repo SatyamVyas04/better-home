@@ -21,11 +21,11 @@ const FEEDBACK_REVIEW_URL =
   "https://chromewebstore.google.com/detail/better-home/mfjbpiocndfighipkbgoepkikcjkfldi/reviews";
 const FEEDBACK_REPO_URL = "https://github.com/SatyamVyas04/better-home/issues";
 const GITHUB_RELEASE_URL = `https://github.com/SatyamVyas04/better-home/releases/tag/v${APP_VERSION}`;
-const MASCOT_WELCOME_SRC = "/mascots/mascot-welcome.png";
-const MASCOT_UPDATE_SRC = "/mascots/mascot-update.png";
-const MASCOT_REVIEW_SRC = "/mascots/mascot-review.png";
-const MASCOT_FEEDBACK_SRC = "/mascots/mascot-feedback.png";
-const MASCOT_ERROR_SRC = "/mascots/mascot-error.png";
+const MASCOT_WELCOME_SRC = "/mascots/mascot-welcome.webp";
+const MASCOT_UPDATE_SRC = "/mascots/mascot-update.webp";
+const MASCOT_REVIEW_SRC = "/mascots/mascot-review.webp";
+const MASCOT_FEEDBACK_SRC = "/mascots/mascot-feedback.webp";
+const MASCOT_ERROR_SRC = "/mascots/mascot-error.webp";
 
 interface UseEngagementNotificationsOptions {
   isReady: boolean;
