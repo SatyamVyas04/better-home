@@ -1,3 +1,4 @@
+import type { HTMLMotionProps } from "motion/react";
 import type * as React from "react";
 import type {
   LinkPreviewCacheEntry,
@@ -114,3 +115,77 @@ export interface QuickLinksPreviewCardProps {
 }
 
 export type QuickLinksInputKeyDownEvent = React.KeyboardEvent<HTMLInputElement>;
+
+export interface CompactCardContentProps {
+  isDragging?: boolean;
+  isOverlay?: boolean;
+  isPreviewImageMarkedFailed?: boolean;
+  link: QuickLink;
+  loadingPreviewUrls: string[];
+  onCloseFloatingPreview: () => void;
+  onDeleteLink?: (id: string) => void;
+  previewEntry?: LinkPreviewCacheEntry;
+  previewImageUrl?: string;
+}
+
+export interface QuickLinkDisplay {
+  description: string;
+  displayTitle: string;
+  imageUrl: string;
+  metadataTitle: string;
+  platform: LinkPreviewPlatform;
+  siteName: string;
+}
+
+export interface UseQuickLinksImportControllerOptions {
+  ensureLinkPreview: (url: string) => void;
+  getComparableUrl: (url: string) => string;
+  getResolvedFavicon: (url: string) => string;
+  setLinks: React.Dispatch<React.SetStateAction<QuickLink[]>>;
+}
+
+export interface UseQuickLinksImportControllerResult {
+  bookmarkOptions: BookmarkImportItem[];
+  clearBookmarkSelection: () => void;
+  importError: string | null;
+  importSelectedBookmarks: () => void;
+  isImportDialogOpen: boolean;
+  isImportLoading: boolean;
+  openImportDialog: () => void;
+  selectAllBookmarks: () => void;
+  selectedBookmarkIds: string[];
+  setIsImportDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  toggleBookmarkSelection: (bookmarkId: string) => void;
+}
+
+export interface ImportBookmarksDialogProps {
+  importController: UseQuickLinksImportControllerResult;
+}
+
+export interface LinkIconItemProps
+  extends Pick<
+    QuickLinksListProps,
+    | "onCloseFloatingPreview"
+    | "onDeleteLink"
+    | "onMoveFloatingPreview"
+    | "onOpenFloatingPreview"
+    | "onScheduleFloatingPreviewClose"
+  > {
+  link: QuickLink;
+}
+
+export interface LinkListItemProps {
+  link: QuickLink;
+  onDeleteLink: (id: string) => void;
+}
+
+export type LinkMotion = Pick<
+  HTMLMotionProps<"div">,
+  "animate" | "exit" | "initial"
+> & { placeholderClassName: string };
+
+export interface SortableLinkProps {
+  children: React.ReactNode;
+  id: string;
+  mode: QuickLinksDisplayMode;
+}

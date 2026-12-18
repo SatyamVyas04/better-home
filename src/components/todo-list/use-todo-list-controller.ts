@@ -1,7 +1,9 @@
 import type React from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import { useTodoGroups } from "@/hooks/use-todo-groups";
 import { runTrackedUserAction } from "@/lib/session-history";
+import { sortGroupsByUsage } from "@/lib/todo-group-utils";
 import {
   applyFilters,
   applyFiltersAndSorting,
@@ -14,7 +16,6 @@ import type {
   SortMode,
   Todo,
   TodoFilters,
-  TodoGroup,
   TodoGroupColorName,
 } from "@/types/todo";
 
@@ -29,10 +30,12 @@ export function useTodoListController() {
       createdAt: Date.now(),
     },
   ]);
-  const [todoGroups, setTodoGroups] = useLocalStorage<TodoGroup[]>(
-    "better-home-todo-groups",
-    []
-  );
+  const {
+    ensureGroup,
+    groups: todoGroups,
+    groupsById: todoGroupsById,
+    removeGroup,
+  } = useTodoGroups();
   const [newTodo, setNewTodo] = useState("");
   const [sortMode, setSortMode] = useLocalStorage<SortMode>(
     "better-home-todo-sort",
@@ -58,54 +61,21 @@ export function useTodoListController() {
   >("better-home-todo-collapsed-sections", {});
   const [editingTodoId, setEditingTodoId] = useState<string | null>(null);
   const [editTodoText, setEditTodoText] = useState("");
-  const [groupDraftName, setGroupDraftName] = useState("");
-  const [groupDraftColor, setGroupDraftColor] =
-    useState<TodoGroupColorName>("blue");
   const [holdingDelete, setHoldingDelete] = useState<string | null>(null);
-  const [holdingDeleteGroupId, setHoldingDeleteGroupId] = useState<
-    string | null
-  >(null);
   const holdTimeoutRef = useRef<number | null>(null);
-  const holdGroupDeleteTimeoutRef = useRef<number | null>(null);
   const textareaRefs = useRef<Map<string, HTMLTextAreaElement>>(new Map());
 
   const runTodoAction = <T>(label: string, action: () => T): T =>
     runTrackedUserAction(label, action);
-
-  useEffect(() => {
-    setTodos((prev) => {
-      const hasLegacyTodoShape = prev.some(
-        (todo) => typeof todo.groupId === "undefined"
-      );
-
-      if (!hasLegacyTodoShape) {
-        return prev;
-      }
-
-      return prev.map((todo) => ({
-        ...todo,
-        groupId: todo.groupId ?? null,
-      }));
-    });
-  }, [setTodos]);
 
   useEffect(
     () => () => {
       if (holdTimeoutRef.current) {
         clearTimeout(holdTimeoutRef.current);
       }
-      if (holdGroupDeleteTimeoutRef.current) {
-        clearTimeout(holdGroupDeleteTimeoutRef.current);
-      }
     },
     []
   );
-
-  const getGroupColorVar = (colorName: TodoGroupColorName): string =>
-    `var(--todo-group-${colorName})`;
-
-  const getColorDisplayName = (colorName: TodoGroupColorName): string =>
-    colorName.charAt(0).toUpperCase() + colorName.slice(1);
 
   const syncTextareaHeight = (textarea: HTMLTextAreaElement) => {
     textarea.style.height = "auto";
@@ -136,11 +106,6 @@ export function useTodoListController() {
     });
   };
 
-  const resetGroupDraft = () => {
-    setGroupDraftName("");
-    setGroupDraftColor("blue");
-  };
-
   const blurActiveElement = () => {
     const activeElement = document.activeElement;
     if (activeElement instanceof HTMLElement) {
@@ -148,28 +113,19 @@ export function useTodoListController() {
     }
   };
 
-  const closeTodoContextMenu = () => {
-    resetGroupDraft();
-  };
-
   const cancelEditingTodo = () => {
     setEditingTodoId(null);
     setEditTodoText("");
   };
 
-  const handleTodoContextMenuOpenChange = (isOpen: boolean) => {
-    if (isOpen) {
-      blurActiveElement();
-      cancelEditingTodo();
-      return;
-    }
-
-    closeTodoContextMenu();
+  const prepareTodoMenu = () => {
+    blurActiveElement();
+    cancelEditingTodo();
   };
 
   const deleteGroup = (groupId: string) => {
     runTodoAction("delete todo group", () => {
-      setTodoGroups((prev) => prev.filter((group) => group.id !== groupId));
+      removeGroup(groupId);
       setTodos((prev) =>
         prev.map((todo) =>
           todo.groupId === groupId ? { ...todo, groupId: null } : todo
@@ -178,39 +134,14 @@ export function useTodoListController() {
     });
   };
 
-  const createGroupForTodo = (todoId: string) => {
-    const normalizedName = groupDraftName.trim();
-    if (!normalizedName) {
-      return false;
-    }
-
-    const didCreateGroup = runTodoAction("create todo group", () => {
-      const existingGroup = todoGroups.find(
-        (group) => group.name.toLowerCase() === normalizedName.toLowerCase()
-      );
-
-      if (existingGroup) {
-        assignTodoGroup(todoId, existingGroup.id);
-        return true;
-      }
-
-      const newGroup: TodoGroup = {
-        id: crypto.randomUUID(),
-        name: normalizedName,
-        color: groupDraftColor,
-      };
-
-      setTodoGroups((prev) => [newGroup, ...prev]);
-      assignTodoGroup(todoId, newGroup.id);
-      return true;
+  const createGroupForTodo = (
+    todoId: string,
+    name: string,
+    color: TodoGroupColorName
+  ) => {
+    runTodoAction("create todo group", () => {
+      assignTodoGroup(todoId, ensureGroup(name, color));
     });
-
-    if (didCreateGroup) {
-      blurActiveElement();
-      resetGroupDraft();
-    }
-
-    return didCreateGroup;
   };
 
   const addTodo = () => {
@@ -315,39 +246,6 @@ export function useTodoListController() {
   const handleDeleteActivate = (id: string) => {
     if (quickDelete) deleteTodo(id);
   };
-
-  const handleDeleteGroupMouseDown = (groupId: string) => {
-    setHoldingDeleteGroupId(groupId);
-    holdGroupDeleteTimeoutRef.current = window.setTimeout(() => {
-      deleteGroup(groupId);
-      setHoldingDeleteGroupId(null);
-      if (holdGroupDeleteTimeoutRef.current) {
-        clearTimeout(holdGroupDeleteTimeoutRef.current);
-        holdGroupDeleteTimeoutRef.current = null;
-      }
-    }, DELETE_HOLD_DURATION);
-  };
-
-  const handleDeleteGroupMouseUp = () => {
-    setHoldingDeleteGroupId(null);
-    if (holdGroupDeleteTimeoutRef.current) {
-      clearTimeout(holdGroupDeleteTimeoutRef.current);
-      holdGroupDeleteTimeoutRef.current = null;
-    }
-  };
-
-  const handleDeleteGroupPressStart = (groupId: string) => {
-    if (!quickDelete) handleDeleteGroupMouseDown(groupId);
-  };
-
-  const handleDeleteGroupActivate = (groupId: string) => {
-    if (quickDelete) deleteGroup(groupId);
-  };
-
-  const todoGroupsById = useMemo(
-    () => new Map(todoGroups.map((group) => [group.id, group])),
-    [todoGroups]
-  );
 
   const handleReorder = (reorderedTodos: Todo[]) => {
     runTodoAction("reorder tasks", () => {
@@ -457,25 +355,6 @@ export function useTodoListController() {
     saveEditingTodo(todoId);
   };
 
-  const handleGroupDraftKeyDown = (
-    event: React.KeyboardEvent<HTMLInputElement>,
-    todoId: string
-  ) => {
-    event.stopPropagation();
-
-    if (event.key === "Enter") {
-      event.preventDefault();
-      const didCreateGroup = createGroupForTodo(todoId);
-      if (didCreateGroup) {
-        event.currentTarget.blur();
-      }
-    }
-
-    if (event.key === "Escape") {
-      resetGroupDraft();
-    }
-  };
-
   const filteredTodos = useMemo(
     () => applyFilters(todos, filters),
     [filters, todos]
@@ -491,32 +370,9 @@ export function useTodoListController() {
     [filteredTodos, sortMode, todoGroupsById]
   );
 
-  const groupUsageCount = useMemo(
-    () =>
-      todos.reduce((acc, todo) => {
-        if (!todo.groupId) {
-          return acc;
-        }
-
-        acc.set(todo.groupId, (acc.get(todo.groupId) ?? 0) + 1);
-        return acc;
-      }, new Map<string, number>()),
-    [todos]
-  );
-
   const groupsForContextMenu = useMemo(
-    () =>
-      [...todoGroups].sort((a, b) => {
-        const usageA = groupUsageCount.get(a.id) ?? 0;
-        const usageB = groupUsageCount.get(b.id) ?? 0;
-
-        if (usageA !== usageB) {
-          return usageB - usageA;
-        }
-
-        return a.name.localeCompare(b.name);
-      }),
-    [groupUsageCount, todoGroups]
+    () => sortGroupsByUsage(todoGroups, todos),
+    [todoGroups, todos]
   );
 
   const completedCount = todos.filter((todo) => todo.completed).length;
@@ -536,44 +392,33 @@ export function useTodoListController() {
     editTodoText,
     editingTodoId,
     filters,
-    getColorDisplayName,
-    getGroupColorVar,
     groupByEnabled,
-    groupDraftColor,
-    groupDraftName,
     groupedSections,
     groupsForContextMenu,
     handleDeleteActivate,
-    handleDeleteGroupActivate,
-    handleDeleteGroupMouseUp,
-    handleDeleteGroupPressStart,
     handleDeleteMouseUp,
     handleDeletePressStart,
     handleEditBlur,
     handleEditKeyDown,
     handleGroupedReorder,
-    handleGroupDraftKeyDown,
     handleNewTodoKeyDown,
     handleReorder,
-    handleTodoContextMenuOpenChange,
     hasActiveFilters,
     holdingDelete,
-    holdingDeleteGroupId,
     newTodo,
+    prepareTodoMenu,
     quickDelete,
-    resetGroupDraft,
     setEditTodoText,
     setEditingTodoId,
     setFilters: updateFilters,
     setGroupByEnabled: updateGroupByEnabled,
-    setGroupDraftColor,
-    setGroupDraftName,
     setNewTodo,
     setQuickDelete,
     setSortMode: updateSortMode,
     setTextareaRef,
     sortMode,
     todoGroupsById,
+    todos,
     toggleImportant,
     toggleSectionCollapsed,
     toggleTodo,

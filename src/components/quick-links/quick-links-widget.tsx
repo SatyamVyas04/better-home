@@ -4,12 +4,10 @@ import {
   IconHandMove,
   IconHistory,
 } from "@tabler/icons-react";
-import { useRef } from "react";
-import { ImportBookmarksContent } from "@/components/quick-links/import-bookmarks-content";
+import { lazy, Suspense, useRef, useState } from "react";
 import { QuickLinksAddFlow } from "@/components/quick-links/quick-links-add-flow";
 import { QuickLinksList } from "@/components/quick-links/quick-links-list";
 import { QuickLinksPreviewCard } from "@/components/quick-links/quick-links-preview-card";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ContextMenu,
@@ -20,15 +18,6 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useQuickLinksAddFlow } from "@/hooks/use-quick-links-add-flow";
 import { useQuickLinksImportController } from "@/hooks/use-quick-links-import-controller";
@@ -39,6 +28,10 @@ import type {
   QuickLinksProps,
   QuickLinksSortMode,
 } from "@/types/quick-links";
+
+const ImportBookmarksDialog = lazy(
+  () => import("@/components/quick-links/import-bookmarks-dialog")
+);
 
 const getQuickLinksCardClasses = (expanded: boolean, fullSize: boolean) => {
   if (fullSize) {
@@ -81,6 +74,7 @@ export function QuickLinks({
     getResolvedFavicon: previewController.getResolvedFavicon,
     setLinks,
   });
+  const [hasOpenedImport, setHasOpenedImport] = useState(false);
   const urlInputRef = useRef<HTMLInputElement | null>(null);
   const titleInputRef = useRef<HTMLInputElement | null>(null);
   const addFlowController = useQuickLinksAddFlow({
@@ -106,187 +100,116 @@ export function QuickLinks({
 
   return (
     <>
-      <Dialog
-        onOpenChange={importController.setIsImportDialogOpen}
-        open={importController.isImportDialogOpen}
-      >
-        <ContextMenu>
-          <ContextMenuTrigger asChild>
-            <Card className={getQuickLinksCardClasses(expanded, fullSize)}>
-              <CardHeader className="px-3 pb-1">
-                <CardTitle className="font-medium text-xs lowercase">
-                  quick links
-                </CardTitle>
-              </CardHeader>
-              <CardContent
-                className={`flex flex-col gap-1.5 px-3 pt-1 ${expanded || fullSize || resolvedDisplayMode === "compact-cards" ? "min-h-0 flex-1" : ""}`}
-              >
-                <QuickLinksList
-                  compactColumns={compactColumns}
-                  displayedLinks={previewController.displayedLinks}
-                  displayMode={resolvedDisplayMode}
-                  ensureLinkPreview={previewController.ensureLinkPreview}
-                  failedPreviewImageUrls={
-                    previewController.failedPreviewImageUrls
-                  }
-                  getComparableUrl={previewController.getComparableUrl}
-                  loadingPreviewUrls={previewController.loadingPreviewUrls}
-                  onCloseFloatingPreview={
-                    previewController.closeFloatingPreview
-                  }
-                  onDeleteLink={previewController.deleteLink}
-                  onMoveFloatingPreview={previewController.moveFloatingPreview}
-                  onOpenFloatingPreview={previewController.openFloatingPreview}
-                  onReorder={previewController.handleReorder}
-                  onScheduleFloatingPreviewClose={
-                    previewController.scheduleFloatingPreviewClose
-                  }
-                  previewCache={previewController.previewCache}
-                />
-
-                <QuickLinksAddFlow
-                  controller={addFlowController}
-                  titleInputRef={titleInputRef}
-                  urlInputRef={urlInputRef}
-                />
-              </CardContent>
-            </Card>
-          </ContextMenuTrigger>
-
-          <ContextMenuContent className="w-56 bg-card/50 backdrop-blur-lg">
-            <ContextMenuRadioGroup
-              onValueChange={(value) =>
-                previewController.setSortMode(value as QuickLinksSortMode)
-              }
-              value={previewController.sortMode}
+      <ContextMenu>
+        <ContextMenuTrigger asChild>
+          <Card className={getQuickLinksCardClasses(expanded, fullSize)}>
+            <CardHeader className="px-3 pb-1">
+              <CardTitle className="font-medium text-xs lowercase">
+                quick links
+              </CardTitle>
+            </CardHeader>
+            <CardContent
+              className={`flex flex-col gap-1.5 px-3 pt-1 ${expanded || fullSize || resolvedDisplayMode === "compact-cards" ? "min-h-0 flex-1" : ""}`}
             >
-              <ContextMenuItem className="text-xs lowercase" disabled>
-                sorting
-              </ContextMenuItem>
-              <ContextMenuRadioItem
-                className="text-xs lowercase"
-                value="manual"
-              >
-                <IconHandMove className="size-3.5" />
-                manual order
-              </ContextMenuRadioItem>
-              <ContextMenuRadioItem
-                className="text-xs lowercase"
-                value="alphabetical-asc"
-              >
-                <IconArrowDown className="size-3.5" />
-                alphabetical (a-z)
-              </ContextMenuRadioItem>
-              <ContextMenuRadioItem
-                className="text-xs lowercase"
-                value="alphabetical-desc"
-              >
-                <IconArrowUp className="size-3.5" />
-                alphabetical (z-a)
-              </ContextMenuRadioItem>
-              <ContextMenuRadioItem
-                className="text-xs lowercase"
-                value="recent"
-              >
-                <IconHistory className="size-3.5" />
-                default (recency)
-              </ContextMenuRadioItem>
-            </ContextMenuRadioGroup>
+              <QuickLinksList
+                compactColumns={compactColumns}
+                displayedLinks={previewController.displayedLinks}
+                displayMode={resolvedDisplayMode}
+                ensureLinkPreview={previewController.ensureLinkPreview}
+                failedPreviewImageUrls={
+                  previewController.failedPreviewImageUrls
+                }
+                getComparableUrl={previewController.getComparableUrl}
+                loadingPreviewUrls={previewController.loadingPreviewUrls}
+                onCloseFloatingPreview={previewController.closeFloatingPreview}
+                onDeleteLink={previewController.deleteLink}
+                onMoveFloatingPreview={previewController.moveFloatingPreview}
+                onOpenFloatingPreview={previewController.openFloatingPreview}
+                onReorder={previewController.handleReorder}
+                onScheduleFloatingPreviewClose={
+                  previewController.scheduleFloatingPreviewClose
+                }
+                previewCache={previewController.previewCache}
+              />
 
-            <ContextMenuSeparator />
+              <QuickLinksAddFlow
+                controller={addFlowController}
+                titleInputRef={titleInputRef}
+                urlInputRef={urlInputRef}
+              />
+            </CardContent>
+          </Card>
+        </ContextMenuTrigger>
+
+        <ContextMenuContent className="w-56 bg-card/50 backdrop-blur-lg">
+          <ContextMenuRadioGroup
+            onValueChange={(value) =>
+              previewController.setSortMode(value as QuickLinksSortMode)
+            }
+            value={previewController.sortMode}
+          >
             <ContextMenuItem className="text-xs lowercase" disabled>
-              actions
+              sorting
             </ContextMenuItem>
-            <ContextMenuItem
+            <ContextMenuRadioItem className="text-xs lowercase" value="manual">
+              <IconHandMove className="size-3.5" />
+              manual order
+            </ContextMenuRadioItem>
+            <ContextMenuRadioItem
               className="text-xs lowercase"
-              onSelect={importController.openImportDialog}
+              value="alphabetical-asc"
             >
-              import bookmarks
-            </ContextMenuItem>
-            <ContextMenuItem
+              <IconArrowDown className="size-3.5" />
+              alphabetical (a-z)
+            </ContextMenuRadioItem>
+            <ContextMenuRadioItem
               className="text-xs lowercase"
-              disabled={!previewController.hasDuplicates}
-              onSelect={previewController.deleteDuplicateLinks}
+              value="alphabetical-desc"
             >
-              delete duplicates
-            </ContextMenuItem>
-            <ContextMenuItem
-              className="text-xs lowercase"
-              disabled={!previewController.hasPreviewCacheEntries}
-              onSelect={previewController.clearQuickLinksPreviewCache}
-            >
-              clear preview cache
-            </ContextMenuItem>
-          </ContextMenuContent>
-        </ContextMenu>
+              <IconArrowUp className="size-3.5" />
+              alphabetical (z-a)
+            </ContextMenuRadioItem>
+            <ContextMenuRadioItem className="text-xs lowercase" value="recent">
+              <IconHistory className="size-3.5" />
+              default (recency)
+            </ContextMenuRadioItem>
+          </ContextMenuRadioGroup>
 
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>import bookmarks</DialogTitle>
-            <DialogDescription>
-              choose bookmarks to add into quick links
-            </DialogDescription>
-          </DialogHeader>
+          <ContextMenuSeparator />
+          <ContextMenuItem className="text-xs lowercase" disabled>
+            actions
+          </ContextMenuItem>
+          <ContextMenuItem
+            className="text-xs lowercase"
+            onSelect={() => {
+              setHasOpenedImport(true);
+              importController.openImportDialog();
+            }}
+          >
+            import bookmarks
+          </ContextMenuItem>
+          <ContextMenuItem
+            className="text-xs lowercase"
+            disabled={!previewController.hasDuplicates}
+            onSelect={previewController.deleteDuplicateLinks}
+          >
+            delete duplicates
+          </ContextMenuItem>
+          <ContextMenuItem
+            className="text-xs lowercase"
+            disabled={!previewController.hasPreviewCacheEntries}
+            onSelect={previewController.clearQuickLinksPreviewCache}
+          >
+            clear preview cache
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
 
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-muted-foreground text-xs lowercase">
-              {importController.bookmarkOptions.length} available
-            </p>
-            <div className="flex gap-1">
-              <Button
-                disabled={
-                  importController.bookmarkOptions.length === 0 ||
-                  importController.isImportLoading
-                }
-                onClick={importController.selectAllBookmarks}
-                size="sm"
-                type="button"
-                variant="ghost"
-              >
-                select all
-              </Button>
-              <Button
-                disabled={
-                  importController.selectedBookmarkIds.length === 0 ||
-                  importController.isImportLoading
-                }
-                onClick={importController.clearBookmarkSelection}
-                size="sm"
-                type="button"
-                variant="ghost"
-              >
-                clear
-              </Button>
-            </div>
-          </div>
-
-          <ImportBookmarksContent
-            bookmarkOptions={importController.bookmarkOptions}
-            importError={importController.importError}
-            isImportLoading={importController.isImportLoading}
-            onToggleBookmarkSelection={importController.toggleBookmarkSelection}
-            selectedBookmarkIds={importController.selectedBookmarkIds}
-          />
-
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="ghost">
-                cancel
-              </Button>
-            </DialogClose>
-            <Button
-              disabled={
-                importController.selectedBookmarkIds.length === 0 ||
-                importController.isImportLoading
-              }
-              onClick={importController.importSelectedBookmarks}
-              type="button"
-            >
-              import selected
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {hasOpenedImport && (
+        <Suspense fallback={null}>
+          <ImportBookmarksDialog importController={importController} />
+        </Suspense>
+      )}
 
       <QuickLinksPreviewCard
         activePreviewDisplayTitle={previewController.activePreviewDisplayTitle}

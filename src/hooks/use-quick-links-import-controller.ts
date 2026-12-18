@@ -1,4 +1,3 @@
-import type * as React from "react";
 import { useCallback, useState } from "react";
 import { browser } from "wxt/browser";
 import { runTrackedUserAction } from "@/lib/session-history";
@@ -7,28 +6,9 @@ import type {
   BookmarkImportItem,
   ChromeBookmarkNode,
   QuickLink,
+  UseQuickLinksImportControllerOptions,
+  UseQuickLinksImportControllerResult,
 } from "@/types/quick-links";
-
-interface UseQuickLinksImportControllerOptions {
-  ensureLinkPreview: (url: string) => void;
-  getComparableUrl: (url: string) => string;
-  getResolvedFavicon: (url: string) => string;
-  setLinks: React.Dispatch<React.SetStateAction<QuickLink[]>>;
-}
-
-interface UseQuickLinksImportControllerResult {
-  bookmarkOptions: BookmarkImportItem[];
-  clearBookmarkSelection: () => void;
-  importError: string | null;
-  importSelectedBookmarks: () => void;
-  isImportDialogOpen: boolean;
-  isImportLoading: boolean;
-  openImportDialog: () => void;
-  selectAllBookmarks: () => void;
-  selectedBookmarkIds: string[];
-  setIsImportDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  toggleBookmarkSelection: (bookmarkId: string) => void;
-}
 
 export function useQuickLinksImportController({
   ensureLinkPreview,
