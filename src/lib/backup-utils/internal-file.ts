@@ -22,9 +22,6 @@ import {
   parseBackupFileDocument,
 } from "./internal-parsers";
 
-// Re-export types for convenience
-export type { PermissionCapableFileHandle } from "./internal-models";
-
 type UpdateBackupStatusFn = (
   state: "idle" | "saving" | "saved" | "restored" | "auto-saved" | "error",
   source: BackupSource,

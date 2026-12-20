@@ -5,12 +5,7 @@ import {
   IconRefresh,
 } from "@tabler/icons-react";
 import { LazyMotion, MotionConfig } from "motion/react";
-
-const loadMotionFeatures = () =>
-  import("motion/react").then((mod) => mod.domMax);
-
-import { useEffect, useMemo } from "react";
-import { FooterQuote, QuotesProvider } from "@/components/quotes/quotes-widget";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import {
@@ -40,21 +35,17 @@ import {
   setSessionActionTrackingEnabled,
   undoTrackedUserAction,
 } from "@/lib/session-history";
+import type { LayoutKey } from "@/types/widget";
 import {
   DEFAULT_WIDGET_SETTINGS,
   normalizeWidgetSettings,
   type WidgetSettings,
 } from "@/types/widget-settings";
 
-type LayoutKey =
-  | "none"
-  | "tasks"
-  | "links"
-  | "calendar"
-  | "tasks-links"
-  | "tasks-calendar"
-  | "links-calendar"
-  | "all";
+const loadMotionFeatures = () =>
+  import("motion/react").then((mod) => mod.domMax);
+
+const FooterQuote = lazy(() => import("@/components/quotes/quotes-widget"));
 
 function getLayoutKey(settings: WidgetSettings): LayoutKey {
   const { showTasks, showQuickLinks, showCalendar } = settings;
@@ -320,9 +311,9 @@ function App() {
                 {settings.showQuotes && (
                   <>
                     <div className="hidden min-w-0 flex-1 items-center gap-1 md:flex">
-                      <QuotesProvider>
+                      <Suspense fallback={null}>
                         <FooterQuote />
-                      </QuotesProvider>
+                      </Suspense>
                     </div>
                     <div className="ml-auto hidden max-w-64 flex-1 items-center gap-1 overflow-hidden rounded-md border border-border/60 bg-muted/35 lg:flex">
                       <span className="shrink-0 rounded-l bg-primary/10 px-1 py-1.5 font-medium text-[12px] text-primary uppercase tracking-wide">

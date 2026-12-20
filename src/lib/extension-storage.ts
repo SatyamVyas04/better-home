@@ -7,8 +7,6 @@ import {
   USER_STORAGE_KEYS,
 } from "@/lib/storage-keys";
 
-export { storage } from "@wxt-dev/storage";
-
 type ChromeStorageListener = Parameters<
   typeof browser.storage.onChanged.addListener
 >[0];

@@ -1,11 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { quotesDefault } from "../src/constants/quotes-default";
-import type {
-  DefaultQuoteRecord,
-  QuoteEntry,
-  QuoteSourceRecord,
-} from "../src/types/quotes";
 
 const WORD_TOKEN_REGEX = /[A-Za-z0-9']+/g;
 const NUMERIC_TOKEN_REGEX = /^\d+$/;
@@ -519,20 +514,6 @@ function normalizeToken(word: string): string {
   return word.toLowerCase().replace(/(^[^a-z0-9]+)|([^a-z0-9]+$)/g, "");
 }
 
-function toQuoteEntry(record: QuoteSourceRecord): QuoteEntry {
-  if ((record as DefaultQuoteRecord).quote) {
-    const defaultQuote = record as DefaultQuoteRecord;
-
-    return {
-      attribution: defaultQuote.author,
-      highlightKeywords: defaultQuote.highlightKeywords,
-      text: defaultQuote.quote,
-    };
-  }
-
-  return record as QuoteEntry;
-}
-
 function getTargetKeywordCount(textLength: number): number {
   if (textLength <= 50) {
     return 1;
@@ -665,7 +646,6 @@ function pickHighlightKeywords(quoteText: string): string[] {
 }
 
 const curatedQuotes = quotesDefault
-  .map((sourceRecord) => toQuoteEntry(sourceRecord))
   .filter((quoteEntry) => quoteEntry.text.trim().length > 0)
   .map((quoteEntry) => ({
     attribution: quoteEntry.attribution,

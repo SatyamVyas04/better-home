@@ -39,32 +39,13 @@ import {
   readAppStorageRaw,
   writeMirrorStorageRaw,
 } from "@/lib/extension-storage";
-import { USER_STORAGE_KEYS } from "@/lib/storage-keys";
+import { STORAGE_AREA_LABELS, USER_STORAGE_KEYS } from "@/lib/storage-keys";
 
 let autosaveTimer: number | null = null;
 let autosaveInFlight: Promise<void> | null = null;
 let autosaveQueued = false;
 let hasUnsyncedFileChanges = false;
 const QUICK_LINKS_PREVIEWS_STORAGE_KEY = "better-home-quick-links-previews";
-
-const STORAGE_AREA_LABELS: Partial<
-  Record<(typeof USER_STORAGE_KEYS)[number], string>
-> = {
-  "better-home-widget-settings": "widgets",
-  "better-home-todos": "todos",
-  "better-home-todo-groups": "todo groups",
-  "better-home-todo-sort": "todo sort",
-  "better-home-todo-group-by": "todo grouping",
-  "better-home-todo-collapsed-sections": "collapsed todo groups",
-  "better-home-todo-filters": "todo filters",
-  "better-home-quick-links": "quick links",
-  "better-home-quick-links-previews": "quick link previews",
-  "better-home-quick-links-sort": "quick links sort",
-  "mood-calendar-2026-data": "mood calendar data",
-  "mood-calendar-show-numbers": "mood calendar numbers",
-  "mood-calendar-first-day-of-week": "calendar first day",
-  "vite-ui-theme": "theme",
-};
 
 const STRING_RESTORE_HINT_KEYS = new Set([
   "vite-ui-theme",

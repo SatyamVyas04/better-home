@@ -16,5 +16,3 @@ export const DEFAULT_BACKUP_LOCATION_STATUS: BackupLocationStatus = {
   needsReauthorization: false,
   consecutiveFailures: 0,
 };
-
-export type BackupTabKey = "options" | "history";

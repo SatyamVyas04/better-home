@@ -2,20 +2,13 @@ import { IconBlockquote } from "@tabler/icons-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
-  createContext,
   type ClipboardEvent as ReactClipboardEvent,
-  type ReactNode,
-  useContext,
   useEffect,
   useMemo,
   useState,
 } from "react";
-import { QUOTE_POOLS } from "@/constants/quotes";
-import type {
-  DefaultQuoteRecord,
-  QuoteSourceRecord,
-  ResolvedQuoteEntry,
-} from "@/types/quotes";
+import { quotesDefault } from "@/constants/quotes-default";
+import type { QuoteEntry, ResolvedQuoteEntry } from "@/types/quotes";
 
 const SESSION_QUOTE_STORAGE_KEY = "better-home-footer-session-quote";
 const LAST_QUOTE_STORAGE_KEY = "better-home-footer-last-quote";
@@ -178,12 +171,6 @@ const POSITIVE_WORDS = new Set([
   "work",
 ]);
 
-interface QuotesContextValue {
-  activeQuote: ResolvedQuoteEntry;
-}
-
-const QuotesContext = createContext<QuotesContextValue | null>(null);
-
 function trimQuoteText(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
@@ -238,33 +225,16 @@ function buildCuratedHighlightKeywordSet(
   return normalizedKeywordSet.size > 0 ? normalizedKeywordSet : null;
 }
 
-function isDefaultQuoteRecord(
-  quoteRecord: QuoteSourceRecord
-): quoteRecord is DefaultQuoteRecord {
-  return (
-    "quote" in quoteRecord &&
-    typeof quoteRecord.quote === "string" &&
-    "author" in quoteRecord &&
-    typeof quoteRecord.author === "string"
-  );
-}
-
 function normalizeQuoteRecord(
-  quoteRecord: QuoteSourceRecord,
+  quoteRecord: QuoteEntry,
   quoteIndex: number
 ): ResolvedQuoteEntry | null {
-  const text = isDefaultQuoteRecord(quoteRecord)
-    ? quoteRecord.quote
-    : quoteRecord.text;
-  const attribution = isDefaultQuoteRecord(quoteRecord)
-    ? quoteRecord.author
-    : quoteRecord.attribution;
   const normalizedHighlightKeywords = normalizeHighlightKeywords(
     quoteRecord.highlightKeywords
   );
 
-  const normalizedText = trimQuoteText(text ?? "");
-  const normalizedAttribution = (attribution ?? "").trim() || "unknown";
+  const normalizedText = trimQuoteText(quoteRecord.text);
+  const normalizedAttribution = quoteRecord.attribution.trim() || "unknown";
   if (!normalizedText) {
     return null;
   }
@@ -273,7 +243,6 @@ function normalizeQuoteRecord(
     attribution: normalizedAttribution,
     highlightKeywords: normalizedHighlightKeywords,
     key: `authors:${quoteIndex}:${normalizedText}`,
-    source: "authors",
     text: normalizedText,
   };
 }
@@ -281,7 +250,7 @@ function normalizeQuoteRecord(
 function resolveQuotePool(): ResolvedQuoteEntry[] {
   const normalizedQuotePool: ResolvedQuoteEntry[] = [];
 
-  for (const [quoteIndex, sourceRecord] of QUOTE_POOLS.authors.entries()) {
+  for (const [quoteIndex, sourceRecord] of quotesDefault.entries()) {
     const normalizedRecord = normalizeQuoteRecord(sourceRecord, quoteIndex);
     if (normalizedRecord) {
       normalizedQuotePool.push(normalizedRecord);
@@ -338,7 +307,6 @@ function pickQuote(
   const normalizedPool = quotePool;
   const fallbackQuote: ResolvedQuoteEntry = normalizedPool[0] ?? {
     key: "fallback:empty-pool",
-    source: "authors",
     text: "add quotes to start the rotation.",
     attribution: "better-home",
   };
@@ -433,7 +401,6 @@ function parseStoredQuote(rawValue: string | null): ResolvedQuoteEntry | null {
       attribution: normalizedAttribution,
       highlightKeywords: normalizedHighlightKeywords,
       key: parsed.key,
-      source: "authors",
       text: normalizedText,
     };
   } catch {
@@ -619,16 +586,7 @@ function AnimatedQuoteText({
   );
 }
 
-function useQuotesContext(): QuotesContextValue {
-  const quotesContext = useContext(QuotesContext);
-  if (!quotesContext) {
-    throw new Error("Quotes components must be used inside QuotesProvider");
-  }
-
-  return quotesContext;
-}
-
-export function QuotesProvider({ children }: { children: ReactNode }) {
+function useActiveQuote(): ResolvedQuoteEntry {
   const quotePool = useMemo(() => resolveQuotePool(), []);
 
   const [activeQuote, setActiveQuote] = useState<ResolvedQuoteEntry>(() => {
@@ -706,22 +664,11 @@ export function QuotesProvider({ children }: { children: ReactNode }) {
     appendRecentQuoteKey(activeQuote.key, quotePool.length);
   }, [activeQuote, quotePool.length]);
 
-  const contextValue = useMemo<QuotesContextValue>(
-    () => ({
-      activeQuote,
-    }),
-    [activeQuote]
-  );
-
-  return (
-    <QuotesContext.Provider value={contextValue}>
-      {children}
-    </QuotesContext.Provider>
-  );
+  return activeQuote;
 }
 
-export function FooterQuote() {
-  const { activeQuote } = useQuotesContext();
+export default function FooterQuote() {
+  const activeQuote = useActiveQuote();
   const quoteDurationMs = getQuoteRotationIntervalMs(activeQuote.text);
   const fullQuoteWithAttribution = `${activeQuote.text} ~ ${activeQuote.attribution}`;
 

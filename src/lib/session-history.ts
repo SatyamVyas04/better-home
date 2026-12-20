@@ -7,6 +7,7 @@ import {
   SESSION_ACTION_JOURNAL_KEY,
   SESSION_CHECKPOINTS_KEY,
   SESSION_RESTORE_UNDO_KEY,
+  STORAGE_AREA_LABELS,
   USER_INTENT_STORAGE_KEYS,
 } from "@/lib/storage-keys";
 
@@ -88,22 +89,6 @@ let suppressMutationCapture = false;
 let activeSession: SessionState | null = null;
 let activeAction: ActiveActionContext | null = null;
 let actionJournal: SessionActionJournal | null = null;
-
-const STORAGE_AREA_LABELS: Partial<Record<UserIntentStorageKey, string>> = {
-  "better-home-widget-settings": "widgets",
-  "better-home-todos": "todos",
-  "better-home-todo-groups": "todo groups",
-  "better-home-todo-sort": "todo sort",
-  "better-home-todo-group-by": "todo grouping",
-  "better-home-todo-collapsed-sections": "collapsed todo groups",
-  "better-home-todo-filters": "todo filters",
-  "better-home-quick-links": "quick links",
-  "better-home-quick-links-sort": "quick links sort",
-  "mood-calendar-2026-data": "mood calendar",
-  "mood-calendar-show-numbers": "calendar numbers",
-  "mood-calendar-first-day-of-week": "calendar first day",
-  "vite-ui-theme": "theme",
-};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;

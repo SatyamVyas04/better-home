@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { WIDGET_MANIFEST } from "@/components/widget-registry";
+import { WIDGET_MANIFEST } from "@/constants/widget-manifest";
 import { ModeToggle } from "@/features/theme/mode-toggle";
 import {
   THEME_FONTS,

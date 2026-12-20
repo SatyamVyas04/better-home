@@ -15,6 +15,26 @@ export const USER_STORAGE_KEYS = [
   "vite-ui-theme",
 ] as const;
 
+export const STORAGE_AREA_LABELS: Record<
+  (typeof USER_STORAGE_KEYS)[number],
+  string
+> = {
+  "better-home-widget-settings": "widgets",
+  "better-home-todos": "todos",
+  "better-home-todo-groups": "todo groups",
+  "better-home-todo-sort": "todo sort",
+  "better-home-todo-group-by": "todo grouping",
+  "better-home-todo-collapsed-sections": "collapsed todo groups",
+  "better-home-todo-filters": "todo filters",
+  "better-home-quick-links": "quick links",
+  "better-home-quick-links-previews": "quick link previews",
+  "better-home-quick-links-sort": "quick links sort",
+  "mood-calendar-2026-data": "mood calendar",
+  "mood-calendar-show-numbers": "calendar numbers",
+  "mood-calendar-first-day-of-week": "calendar first day",
+  "vite-ui-theme": "theme",
+};
+
 export const SESSION_ACTION_JOURNAL_KEY = "better-home-session-action-journal";
 export const SESSION_CHECKPOINTS_KEY = "better-home-session-checkpoints";
 export const SESSION_RESTORE_UNDO_KEY = "better-home-session-restore-undo";

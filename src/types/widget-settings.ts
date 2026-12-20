@@ -1,5 +1,3 @@
-type LegacyWidgetSettings = Partial<WidgetSettings>;
-
 export interface WidgetSettings {
   showCalendar: boolean;
   showQuickLinks: boolean;
@@ -15,7 +13,7 @@ export const DEFAULT_WIDGET_SETTINGS: WidgetSettings = {
 };
 
 export function normalizeWidgetSettings(
-  settings: LegacyWidgetSettings | null | undefined
+  settings: Partial<WidgetSettings> | null | undefined
 ): WidgetSettings {
   return {
     ...DEFAULT_WIDGET_SETTINGS,

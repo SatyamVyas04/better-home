@@ -25,8 +25,6 @@ export const DAY_LABELS_SUNDAY_START = [
   "SAT",
 ];
 
-export const DAY_LABELS = DAY_LABELS_MONDAY_START;
-
 export function getDayLabels(firstDayOfWeek: number): string[] {
   if (firstDayOfWeek === 0) {
     return DAY_LABELS_SUNDAY_START;
