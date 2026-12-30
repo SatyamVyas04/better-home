@@ -2,6 +2,8 @@
 
 # better-home
 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-5.0%20·%20better--home-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/better-home/mfjbpiocndfighipkbgoepkikcjkfldi)
+
 https://github.com/user-attachments/assets/39b9ee4d-2ef4-41a9-99c7-2e432873db2d
 
 [![Version](https://img.shields.io/badge/version-2.3.0-blue?style=flat-square)](https://github.com/SatyamVyas04/better-home/releases)
@@ -23,6 +25,7 @@ Tasks · Quick Links · Mood Calendar · Focus Timer · Quotes - everything you 
 
 - [Features](#features)
 - [Installation](#installation)
+  - [Chrome Web Store](#chrome-web-store-recommended)
   - [Prerequisites](#prerequisites)
   - [From Source](#from-source-development)
   - [Compatible Browsers](#compatible-browsers)
@@ -43,8 +46,8 @@ Tasks · Quick Links · Mood Calendar · Focus Timer · Quotes - everything you 
 
 | Widget | Description |
 |--------|-------------|
-| **Tasks** | A lightweight to-do list that remembers your items across sessions. Add, check-off, and delete tasks in a snap. |
-| **Quick Links** | One-click bookmarks with auto-fetched favicons. Save your most-visited sites and jump to them instantly. |
+| **Tasks** | A lightweight to-do list with groups, starring, sorting, filters, and hold-to-delete — remembered across sessions. Add, check-off, and delete tasks in a snap. |
+| **Quick Links** | One-click bookmarks with auto-fetched favicons and rich link previews. Save your most-visited sites, import your browser bookmarks, and jump to them instantly with drag-and-drop ordering. |
 | **Mood Calendar** | Track how you feel every day with a beautiful, color-coded calendar. Supports quadrimester and full-year views with smooth Motion animations, optional day-number toggle, and inline notes. |
 | **Focus Timer** | A quiet pomodoro-style timer in the footer — set 25:00 or your own minutes, press play, and focus. |
 | **Quotes** | Rotating quotes in the footer to start the tab on a good note. |
@@ -52,10 +55,19 @@ Tasks · Quick Links · Mood Calendar · Focus Timer · Quotes - everything you 
 | **Customizable** | Enable or disable any widget via the extension popup - make it *your* home. |
 | **Undo / Redo + Session Restore** | Local changes save instantly. Use `Ctrl+Z` / `Ctrl+Shift+Z` for in-session undo/redo, then restore a whole previous editing session from history after reopening a new tab. |
 | **Backup & Restore** | Keep manual JSON exports/restores, plus daily file backups and opportunistic file sync on page leave when changes were made. |
+| **Privacy-first** | No accounts, no ads, no tracking, no analytics. Your data stays in your browser's local storage; the only network requests are favicon/preview fetches for links you add yourself. |
 
 ---
 
 ## Installation
+
+### Chrome Web Store (Recommended)
+
+The fastest way to make better-home your new tab — one click, auto-updates:
+
+**[Install better-home from the Chrome Web Store](https://chromewebstore.google.com/detail/better-home/mfjbpiocndfighipkbgoepkikcjkfldi)**
+
+Works in Chrome, Edge, Brave, and other Chromium-based browsers.
 
 ### Prerequisites
 
@@ -121,7 +133,7 @@ This extension is compatible with Chromium-based browsers, including Chrome, Edg
 1. Navigate to `brave://extensions`
 2. Enable **Developer mode** (toggle in the top-right corner)
 3. Click **Load unpacked**
-4. Select the `dist` folder
+4. Select the `dist/chrome-mv3` folder
 5. Open a **new tab** - welcome home!
 
 ### Customization Notes
@@ -142,12 +154,12 @@ WXT builds the extension in development mode with active source maps and hot rel
 
 ## Troubleshooting
 
-Below are common issues you might encounter while developing with **Vite + React + TypeScript** - and how to fix them.
+Below are common issues you might encounter while developing with **WXT + React + TypeScript** - and how to fix them.
 
 <details>
 <summary><strong>"Cannot find module" or path alias errors</strong></summary>
 
-This usually means `@/` path aliases aren't resolving correctly.
+This usually means `@/` path aliases aren't resolving correctly, or WXT's generated types are stale.
 
 **Fix:**
 1. Ensure `vite.config.ts` contains the alias:
@@ -164,7 +176,7 @@ This usually means `@/` path aliases aren't resolving correctly.
      "@/*": ["./src/*"]
    }
    ```
-3. Restart the dev server.
+3. Regenerate WXT types and restart: `bunx wxt prepare`, then `bun run dev`.
 
 </details>
 
@@ -184,19 +196,22 @@ bunx tsc --noEmit
 </details>
 
 <details>
-<summary><strong>Vite HMR not working / stale cache</strong></summary>
+<summary><strong>WXT dev reload not working / stale cache</strong></summary>
 
-Try clearing the cache and restarting:
+WXT serves the dev extension from `dist/chrome-mv3-dev`. If edits don't reflect:
+
+1. Reload the extension at `chrome://extensions` (refresh icon on the better-home card)
+2. Clear WXT's generated cache and restart:
 
 ```bash
-rm -rf node_modules/.vite
+rm -rf .wxt dist/chrome-mv3-dev
 bun run dev
 ```
 
 If issues persist, delete `node_modules` entirely and reinstall:
 
 ```bash
-rm -rf node_modules bun.lockb
+rm -rf node_modules bun.lock
 bun install
 ```
 
@@ -250,17 +265,12 @@ Your shell may not have reloaded the PATH.
 </details>
 
 <details>
-<summary><strong>Port 5173 already in use</strong></summary>
+<summary><strong>WXT dev server port already in use</strong></summary>
 
-Another process is using the default Vite port.
+Another process is using WXT's dev server port (3000 by default). WXT automatically picks the next available port and prints it in the terminal — load the `dist/chrome-mv3-dev` folder it points to. To free the port on Linux/macOS:
 
-**Fix:**
 ```bash
-# Find and kill the process (Linux/macOS)
-lsof -ti:5173 | xargs kill -9
-
-# Or run Vite on a different port
-bun run dev -- --port 3000
+lsof -ti:3000 | xargs kill -9
 ```
 
 </details>
@@ -274,26 +284,23 @@ This can happen when the extension files are outdated or corrupted.
 1. Rebuild the project: `bun run build`
 2. Go to `chrome://extensions`
 3. Remove the existing better-home extension
-4. Re-load it by clicking **Load unpacked** and selecting the fresh `dist` folder
+4. Re-load it by clicking **Load unpacked** and selecting the fresh `dist/chrome-mv3` folder
 5. Hard-refresh any open new-tab pages with `Ctrl+Shift+R` (or `Cmd+Shift+R` on macOS)
 
 </details>
 
 <details>
-<summary><strong>localStorage data not persisting</strong></summary>
+<summary><strong>Data not persisting between sessions</strong></summary>
 
-Extension storage can behave differently in certain scenarios.
+Your tasks, links, calendar, and settings are stored in the browser's extension storage (`chrome.storage.local`, mirrored locally for instant load) under keys prefixed with `better-home-` (calendar: `mood-calendar-`).
 
 **Possible causes:**
-- Running the extension in Incognito mode (storage is cleared on close)
-- Browser privacy settings blocking local storage
-- Extension was reinstalled (clears extension-specific storage)
+- Running the extension in Incognito/Private mode (storage is cleared on close)
+- The extension was removed and reinstalled (browsers clear extension storage on uninstall)
 
 **Fix:**
 - Ensure you're not in Incognito/Private mode
-- Check `chrome://settings/content/cookies` - ensure "Block third-party cookies" isn't affecting extensions
-- Use the **Backup & Restore** feature in the extension popup to save and restore your data
-- Your data lives in localStorage under keys prefixed with `better-home-`
+- Use the **Backup** widget in the new-tab footer to choose a backup folder, save a JSON backup, or load one on a new device
 
 </details>
 
@@ -306,7 +313,7 @@ Extension storage can behave differently in certain scenarios.
 | [WXT](https://wxt.dev) | Next-Gen Web Extension Framework & Manifest V3 bundler |
 | [React 19](https://react.dev) | UI Framework |
 | [TypeScript 7](https://www.typescriptlang.org) | Type safety |
-| [Vite 7](https://vite.dev) | Lightning-fast bundler |
+| [Vite 8](https://vite.dev) | Lightning-fast bundler (via WXT) |
 | [Tailwind CSS 4](https://tailwindcss.com) | Utility-first styling |
 | [shadcn/ui](https://ui.shadcn.com) | Accessible, beautiful components |
 | [Motion](https://motion.dev) | Smooth animations |
