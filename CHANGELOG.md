@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.3.0](https://github.com/SatyamVyas04/better-home/compare/v2.2.0...v2.3.0) (2026-12-30)
+
+### Features
+
+* implement focus timer widget ([fa4589e](https://github.com/SatyamVyas04/better-home/commit/fa4589e))
+* ship woff2 fonts and webp mascots ([40b226f](https://github.com/SatyamVyas04/better-home/commit/40b226f))
+
+### Bug Fixes
+
+* remove shipped "reminders coming soon" footer placeholder; improve first-run seed content and empty states for new users
+
+### Performance Improvements
+
+* slim startup, popup, quotes and backup ([cc5067b](https://github.com/SatyamVyas04/better-home/commit/cc5067b))
+* split tasks and quick links into modules ([af4c649](https://github.com/SatyamVyas04/better-home/commit/af4c649))
+* drop storage echoes and avoid re-renders in useLocalStorage ([20c76db](https://github.com/SatyamVyas04/better-home/commit/20c76dbf21af3563ab60fbce2741b2ecfb656688))
+
 ## [2.2.0](https://github.com/SatyamVyas04/better-home/compare/v2.1.0...v2.2.0) (2026-12-09)
 
 ### Features

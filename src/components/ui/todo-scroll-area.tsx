@@ -61,13 +61,20 @@ const ScrollArea = React.forwardRef<
         scrollHeight,
         clientHeight,
       } = element;
-      setShowMask((prev) => ({
-        ...prev,
-        top: scrollTop > 0,
-        bottom: scrollTop + clientHeight < scrollHeight - 1,
-        left: scrollLeft > 0,
-        right: scrollLeft + clientWidth < scrollWidth - 1,
-      }));
+      setShowMask((prev) => {
+        const next = {
+          top: scrollTop > 0,
+          bottom: scrollTop + clientHeight < scrollHeight - 1,
+          left: scrollLeft > 0,
+          right: scrollLeft + clientWidth < scrollWidth - 1,
+        };
+        return prev.top === next.top &&
+          prev.bottom === next.bottom &&
+          prev.left === next.left &&
+          prev.right === next.right
+          ? prev
+          : { ...prev, ...next };
+      });
     }, []);
 
     React.useEffect(() => {
@@ -86,7 +93,10 @@ const ScrollArea = React.forwardRef<
       const resizeObserver = new ResizeObserver(checkScrollability);
       resizeObserver.observe(element);
 
-      element.addEventListener("scroll", checkScrollability, { signal });
+      element.addEventListener("scroll", checkScrollability, {
+        passive: true,
+        signal,
+      });
       window.addEventListener("resize", checkScrollability, { signal });
 
       // Run an initial check after listeners are attached.

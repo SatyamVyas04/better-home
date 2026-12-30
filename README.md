@@ -4,7 +4,7 @@
 
 https://github.com/user-attachments/assets/39b9ee4d-2ef4-41a9-99c7-2e432873db2d
 
-[![Version](https://img.shields.io/badge/version-2.2.0-blue?style=flat-square)](https://github.com/SatyamVyas04/better-home/releases)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue?style=flat-square)](https://github.com/SatyamVyas04/better-home/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/39b9ee4d-2ef4-41a9-99c7-2e432873db2d
 [![Bun](https://img.shields.io/badge/Bun-Package%20Manager-FBF0DF?style=flat-square&logo=bun&logoColor=black)](https://bun.sh)
 
 **A minimal, delightful new-tab replacement for Chromium-based browsers.  
-Tasks · Quick Links · Mood Calendar - everything you need, nothing you don't.**
+Tasks · Quick Links · Mood Calendar · Focus Timer · Quotes - everything you need, nothing you don't.**
 
 </div>
 
@@ -45,7 +45,9 @@ Tasks · Quick Links · Mood Calendar - everything you need, nothing you don't.*
 |--------|-------------|
 | **Tasks** | A lightweight to-do list that remembers your items across sessions. Add, check-off, and delete tasks in a snap. |
 | **Quick Links** | One-click bookmarks with auto-fetched favicons. Save your most-visited sites and jump to them instantly. |
-| **Mood Calendar** | Track how you feel every day of 2026 with a beautiful, color-coded calendar. Supports quadrimester and full-year views with smooth Motion animations, optional day-number toggle, and inline notes. |
+| **Mood Calendar** | Track how you feel every day with a beautiful, color-coded calendar. Supports quadrimester and full-year views with smooth Motion animations, optional day-number toggle, and inline notes. |
+| **Focus Timer** | A quiet pomodoro-style timer in the footer — set 25:00 or your own minutes, press play, and focus. |
+| **Quotes** | Rotating quotes in the footer to start the tab on a good note. |
 | **Responsive Layout** | Works seamlessly from ultrawide monitors to small laptops. |
 | **Customizable** | Enable or disable any widget via the extension popup - make it *your* home. |
 | **Undo / Redo + Session Restore** | Local changes save instantly. Use `Ctrl+Z` / `Ctrl+Shift+Z` for in-session undo/redo, then restore a whole previous editing session from history after reopening a new tab. |

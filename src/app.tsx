@@ -1,9 +1,4 @@
-import {
-  IconAlertCircle,
-  IconClockExclamation,
-  IconHeart,
-  IconRefresh,
-} from "@tabler/icons-react";
+import { IconAlertCircle, IconHeart, IconRefresh } from "@tabler/icons-react";
 import { LazyMotion, MotionConfig } from "motion/react";
 import { lazy, Suspense, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -247,7 +242,8 @@ function App() {
         return (
           <div className="flex flex-1 items-center justify-center">
             <p className="text-muted-foreground text-sm lowercase">
-              no widgets enabled *_*
+              no widgets enabled — open the better-home toolbar icon to turn
+              them back on
             </p>
           </div>
         );
@@ -314,14 +310,6 @@ function App() {
                       <Suspense fallback={null}>
                         <FooterQuote />
                       </Suspense>
-                    </div>
-                    <div className="ml-auto hidden max-w-64 flex-1 items-center gap-1 overflow-hidden rounded-md border border-border/60 bg-muted/35 lg:flex">
-                      <span className="shrink-0 rounded-l bg-primary/10 px-1 py-1.5 font-medium text-[12px] text-primary uppercase tracking-wide">
-                        <IconClockExclamation className="size-3.5" />
-                      </span>
-                      <p className="truncate px-1 text-[12px]">
-                        reminders coming soon!
-                      </p>
                     </div>
                   </>
                 )}

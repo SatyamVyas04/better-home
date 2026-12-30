@@ -56,10 +56,18 @@ export function QuickLinks({
     "better-home-quick-links",
     [
       {
-        id: "default-github",
-        title: "github",
-        url: "https://github.com/SatyamVyas04",
-        favicon: "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+        id: "default-mdn",
+        title: "MDN Web Docs",
+        url: "https://developer.mozilla.org",
+        favicon:
+          "https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64",
+      },
+      {
+        id: "default-wikipedia",
+        title: "Wikipedia",
+        url: "https://www.wikipedia.org",
+        favicon:
+          "https://www.google.com/s2/favicons?domain=wikipedia.org&sz=64",
       },
     ]
   );

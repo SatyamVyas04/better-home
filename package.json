@@ -1,8 +1,8 @@
 {
   "name": "better-home",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
-  "description": "A minimal, delightful new-tab replacement with tasks, quick links, and a mood calendar.",
+  "description": "A minimal, delightful new-tab replacement with tasks, quick links, a mood calendar, focus timer, and quotes.",
   "type": "module",
   "scripts": {
     "build": "wxt prepare && tsc --noEmit && wxt build",
@@ -19,7 +19,6 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@fontsource-variable/geist-mono": "^5.3.1",
     "@tabler/icons-react": "^3.56.0",
     "@tailwindcss/vite": "^4.3.5",
     "@wxt-dev/storage": "^1.4.0",

@@ -22,7 +22,7 @@ export default defineConfig({
     },
     name: "better-home",
     description:
-      "A minimal, delightful new-tab replacement with tasks, quick links, and a mood calendar.",
+      "A minimal, delightful new-tab replacement with tasks, quick links, a mood calendar, focus timer, and quotes.",
     host_permissions: ["http://*/*", "https://*/*"],
     permissions: ["storage", "bookmarks"],
   },
