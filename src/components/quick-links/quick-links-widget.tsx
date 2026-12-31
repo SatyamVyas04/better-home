@@ -56,18 +56,30 @@ export function QuickLinks({
     "better-home-quick-links",
     [
       {
+        favicon: "https://www.google.com/s2/favicons?domain=youtube.com&sz=64",
+        id: "default-start-softly",
+        title: "all of a sudden, everything becomes alright",
+        url: "https://www.youtube.com/watch?v=ANkxRGvl1VY",
+      },
+      {
+        favicon: "https://www.google.com/s2/favicons?domain=youtube.com&sz=64",
+        id: "default-tech-gifts",
+        title: "12 tech gifts I'd actually recommend",
+        url: "https://www.youtube.com/watch?v=gpDiuo-GsW4",
+      },
+      {
+        favicon:
+          "https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64",
         id: "default-mdn",
         title: "MDN Web Docs",
         url: "https://developer.mozilla.org",
-        favicon:
-          "https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64",
       },
       {
+        favicon:
+          "https://www.google.com/s2/favicons?domain=wikipedia.org&sz=64",
         id: "default-wikipedia",
         title: "Wikipedia",
         url: "https://www.wikipedia.org",
-        favicon:
-          "https://www.google.com/s2/favicons?domain=wikipedia.org&sz=64",
       },
     ]
   );

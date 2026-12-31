@@ -237,8 +237,7 @@ export function QuickLinksList({
               transition={{ duration: 0.3 }}
             >
               <p className="text-muted-foreground text-xs lowercase">
-                no links saved — add one above, or right-click to import
-                bookmarks
+                no links saved
               </p>
             </m.div>
           ) : null}

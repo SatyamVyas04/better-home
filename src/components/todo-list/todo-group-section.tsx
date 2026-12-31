@@ -1,5 +1,6 @@
 import { IconChevronRight } from "@tabler/icons-react";
 import { AnimatePresence, m } from "motion/react";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { getGroupColorVar } from "@/lib/todo-group-utils";
 import { cn } from "@/lib/utils";
 import type { TodoGroupSectionProps } from "@/types/todo";
@@ -13,9 +14,15 @@ export function TodoGroupSection({
   onToggle,
 }: TodoGroupSectionProps) {
   const colorVar = color ? getGroupColorVar(color) : undefined;
+  const isResolutions = label.trim().toLowerCase() === "resolutions";
+  // Beam shades derive from the group's own color: darker shade into a
+  // lighter tint, so it stays on-theme in every color scheme.
+  const beamBaseColor = colorVar ?? "var(--primary)";
+  const beamColorFrom = `color-mix(in oklab, ${beamBaseColor} 55%, black)`;
+  const beamColorTo = `color-mix(in oklab, ${beamBaseColor} 65%, white)`;
 
   return (
-    <div className="group/count overflow-hidden rounded-[7px] border border-border/50">
+    <div className="group/count relative overflow-hidden rounded-[7px] border border-border/50">
       <button
         aria-expanded={!isCollapsed}
         className="flex w-full items-start justify-between gap-2 bg-muted/20 px-2 py-1.5 text-left transition-[background-color] hover:bg-muted/35"
@@ -60,6 +67,15 @@ export function TodoGroupSection({
           </m.div>
         )}
       </AnimatePresence>
+      {isResolutions && (
+        <BorderBeam
+          borderWidth={1}
+          colorFrom={beamColorFrom}
+          colorTo={beamColorTo}
+          duration={6}
+          size={60}
+        />
+      )}
     </div>
   );
 }

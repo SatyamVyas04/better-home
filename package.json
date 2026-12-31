@@ -1,6 +1,6 @@
 {
   "name": "better-home",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "private": true,
   "description": "A minimal, delightful new-tab replacement with tasks, quick links, a mood calendar, focus timer, and quotes.",
   "type": "module",

@@ -23,7 +23,7 @@ export function useTodoListController() {
   const [todos, setTodos] = useLocalStorage<Todo[]>("better-home-todos", [
     {
       id: "default-todo",
-      text: "Add your first task and press Enter",
+      text: "Resolution #1",
       completed: false,
       important: false,
       groupId: null,

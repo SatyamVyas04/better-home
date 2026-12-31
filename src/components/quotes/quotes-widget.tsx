@@ -2,11 +2,18 @@ import { IconBlockquote } from "@tabler/icons-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   type CSSProperties,
-  type ClipboardEvent as ReactClipboardEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { toast } from "sonner";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { quotesDefault } from "@/constants/quotes-default";
 import type { QuoteEntry, ResolvedQuoteEntry } from "@/types/quotes";
 
@@ -18,7 +25,7 @@ const QUOTE_MEDIUM_MAX_CHARACTERS = 120;
 const QUOTE_NEAR_SIXTY_ROTATION_INTERVAL_MS = 6000;
 const QUOTE_MEDIUM_ROTATION_INTERVAL_MS = 8000;
 const QUOTE_LONG_ROTATION_INTERVAL_MS = 10_000;
-const QUOTE_CLAMP_COPY_MIN_CHARACTERS = 60;
+const QUOTE_COPY_FEEDBACK_MS = 1600;
 const TOKEN_SPLIT_REGEX = /([,.!?:;()[\]"'—–-]+|\s+)/;
 const WHITESPACE_TOKEN_REGEX = /^\s+$/;
 const STRONG_EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
@@ -170,6 +177,28 @@ const POSITIVE_WORDS = new Set([
   "worthy",
   "work",
 ]);
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    textarea.remove();
+    return copied;
+  }
+}
 
 function trimQuoteText(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -671,19 +700,36 @@ export default function FooterQuote() {
   const activeQuote = useActiveQuote();
   const quoteDurationMs = getQuoteRotationIntervalMs(activeQuote.text);
   const fullQuoteWithAttribution = `${activeQuote.text} ~ ${activeQuote.attribution}`;
+  const [isCopied, setIsCopied] = useState(false);
+  const copyFeedbackTimerRef = useRef<number | null>(null);
 
-  const handleQuoteCopy = (event: ReactClipboardEvent<HTMLDivElement>) => {
-    const selection = window.getSelection();
-    if (!selection || selection.isCollapsed) {
-      return;
+  useEffect(
+    () => () => {
+      if (copyFeedbackTimerRef.current !== null) {
+        window.clearTimeout(copyFeedbackTimerRef.current);
+      }
+    },
+    []
+  );
+
+  const copyActiveQuote = async () => {
+    if (await copyTextToClipboard(fullQuoteWithAttribution)) {
+      toast.success("copied");
+      setIsCopied(true);
+      if (copyFeedbackTimerRef.current !== null) {
+        window.clearTimeout(copyFeedbackTimerRef.current);
+      }
+      copyFeedbackTimerRef.current = window.setTimeout(() => {
+        setIsCopied(false);
+      }, QUOTE_COPY_FEEDBACK_MS);
     }
+  };
 
-    if (activeQuote.text.length < QUOTE_CLAMP_COPY_MIN_CHARACTERS) {
-      return;
+  const handleQuoteKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      void copyActiveQuote();
     }
-
-    event.preventDefault();
-    event.clipboardData.setData("text/plain", fullQuoteWithAttribution);
   };
 
   return (
@@ -694,62 +740,75 @@ export default function FooterQuote() {
         </span>
 
         <div className="min-w-0 flex-1 px-1 py-1">
-          <AnimatePresence mode="wait">
-            <m.div
-              animate={{
-                filter: "blur(0px)",
-                opacity: 1,
-                scale: 1,
-                y: 0,
-              }}
-              aria-label={fullQuoteWithAttribution}
-              className="relative flex items-center gap-1 rounded-sm"
-              exit={{
-                filter: "blur(2px)",
-                opacity: 0,
-                scale: 0.996,
-                transition: {
-                  duration: 0.16,
-                  ease: STRONG_EASE_OUT,
-                },
-                y: -1.2,
-              }}
-              initial={{
-                filter: "blur(4px)",
-                opacity: 0,
-                scale: 0.988,
-                y: 1.6,
-              }}
-              key={`${activeQuote.text}-${activeQuote.attribution}`}
-              onCopy={handleQuoteCopy}
-              role="note"
-              transition={{
-                duration: 0.22,
-                ease: STRONG_EASE_OUT,
-              }}
-            >
+          <Tooltip>
+            <TooltipTrigger asChild>
               <div
-                aria-hidden
-                className="relative min-w-0 flex-1 will-change-contents"
+                aria-label={`Copy quote: ${fullQuoteWithAttribution}`}
+                className="relative cursor-pointer select-none rounded-sm transition-colors duration-150 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+                onClick={() => void copyActiveQuote()}
+                onKeyDown={handleQuoteKeyDown}
+                role="button"
+                tabIndex={0}
               >
-                <AnimatedQuoteText
-                  className="line-clamp-1 h-3.5! min-w-0 flex-1 -translate-y-1.25 overflow-visible text-[12px] text-foreground leading-6"
-                  highlightKeywords={activeQuote.highlightKeywords}
-                  quoteDurationMs={quoteDurationMs}
-                  quoteText={activeQuote.text}
-                  staggerDelay={0.0135}
-                />
-              </div>
+                <AnimatePresence mode="wait">
+                  <m.div
+                    animate={{
+                      filter: "blur(0px)",
+                      opacity: 1,
+                      scale: 1,
+                      y: 0,
+                    }}
+                    className="relative flex items-center gap-1 rounded-sm"
+                    exit={{
+                      filter: "blur(2px)",
+                      opacity: 0,
+                      scale: 0.996,
+                      transition: {
+                        duration: 0.16,
+                        ease: STRONG_EASE_OUT,
+                      },
+                      y: -1.2,
+                    }}
+                    initial={{
+                      filter: "blur(4px)",
+                      opacity: 0,
+                      scale: 0.988,
+                      y: 1.6,
+                    }}
+                    key={`${activeQuote.text}-${activeQuote.attribution}`}
+                    transition={{
+                      duration: 0.22,
+                      ease: STRONG_EASE_OUT,
+                    }}
+                  >
+                    <div
+                      aria-hidden
+                      className="relative min-w-0 flex-1 will-change-contents"
+                    >
+                      <AnimatedQuoteText
+                        className="line-clamp-1 h-3.5! min-w-0 flex-1 -translate-y-1.25 overflow-visible text-[12px] text-foreground leading-6"
+                        highlightKeywords={activeQuote.highlightKeywords}
+                        quoteDurationMs={quoteDurationMs}
+                        quoteText={activeQuote.text}
+                        staggerDelay={0.0135}
+                      />
+                    </div>
 
-              <div className="flex shrink-0 items-center gap-1">
-                <span className="shrink-0 truncate rounded bg-primary/10 px-1.5 py-px text-[10px] text-primary tracking-tighter">
-                  ~ {activeQuote.attribution}
-                </span>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span className="shrink-0 truncate rounded bg-primary/10 px-1.5 py-px text-[10px] text-primary tracking-tighter">
+                        ~ {activeQuote.attribution}
+                      </span>
+                    </div>
+                  </m.div>
+                </AnimatePresence>
               </div>
-
-              <span className="sr-only">{fullQuoteWithAttribution}</span>
-            </m.div>
-          </AnimatePresence>
+            </TooltipTrigger>
+            <TooltipContent side="top">
+              <p className="text-[10px]">
+                {isCopied ? "copied" : "click to copy"}
+              </p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </div>

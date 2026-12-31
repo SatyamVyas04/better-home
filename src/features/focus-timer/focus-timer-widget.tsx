@@ -24,10 +24,10 @@ import {
   BREAK_DURATION_MS,
   BREAK_POPOVER_ASCII_FRAMES,
   FOCUS_PRESETS_MINUTES,
-  TIMER_SPINNER_FRAMES,
 } from "./focus-timer-widget.constants";
 import {
   formatFocusTimer,
+  getFocusIconColor,
   getFocusStatusTone,
 } from "./focus-timer-widget.utils";
 import { useFocusTimer } from "./use-focus-timer";
@@ -46,32 +46,33 @@ export function FocusTimerWidget() {
   const formatted = formatFocusTimer(remainingMs);
   const statusTone = getFocusStatusTone(timer.status, timer.phase);
   const PhaseIcon = timer.phase === "break" ? IconCoffee : IconClock;
+  // While running, the clock/coffee icon itself carries the state color
+  // (focus: yellow to orange to red with progress, break: green). No
+  // spinner element appears or disappears, so the footer never shifts.
+  const runningIconColor = isRunning
+    ? getFocusIconColor(timer.phase, remainingMs, timer.durationMs)
+    : undefined;
 
-  const [asciiFrameIndex, setAsciiFrameIndex] = useState(0);
+  const [breakAsciiFrameIndex, setBreakAsciiFrameIndex] = useState(0);
 
   useEffect(() => {
-    if (!isRunning) {
-      setAsciiFrameIndex(0);
+    if (!isRunning || timer.phase !== "break") {
+      setBreakAsciiFrameIndex(0);
       return;
     }
 
-    const intervalId = window.setInterval(
-      () => {
-        setAsciiFrameIndex((prev) => prev + 1);
-      },
-      timer.phase === "break" ? 450 : 180
-    );
+    const intervalId = window.setInterval(() => {
+      setBreakAsciiFrameIndex((prev) => prev + 1);
+    }, 450);
 
     return () => {
       window.clearInterval(intervalId);
     };
   }, [isRunning, timer.phase]);
 
-  const footerSpinner =
-    TIMER_SPINNER_FRAMES[asciiFrameIndex % TIMER_SPINNER_FRAMES.length];
   const popoverBreakAscii =
     BREAK_POPOVER_ASCII_FRAMES[
-      asciiFrameIndex % BREAK_POPOVER_ASCII_FRAMES.length
+      breakAsciiFrameIndex % BREAK_POPOVER_ASCII_FRAMES.length
     ];
 
   const totalSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
@@ -157,15 +158,12 @@ export function FocusTimerWidget() {
                 type="button"
                 variant="ghost"
               >
-                <PhaseIcon className={`size-3.5 ${statusTone}`} />
-                {isRunning && (
-                  <span
-                    aria-hidden="true"
-                    className={`w-[1ch] text-center text-[11px] leading-none ${statusTone}`}
-                  >
-                    {footerSpinner}
-                  </span>
-                )}
+                <PhaseIcon
+                  className={`size-3.5 transition-[color] duration-700 ease-linear ${runningIconColor ? "" : statusTone}`}
+                  style={
+                    runningIconColor ? { color: runningIconColor } : undefined
+                  }
+                />
                 <span className="font-semibold text-[11px] tabular-nums">
                   {formatted}
                 </span>
@@ -202,7 +200,12 @@ export function FocusTimerWidget() {
 
             <div className="flex items-center justify-between rounded-md border border-border/60 bg-muted/30 px-3 py-2">
               <div className="flex items-center gap-2">
-                <PhaseIcon className={`size-4 ${statusTone}`} />
+                <PhaseIcon
+                  className={`size-4 transition-[color] duration-700 ease-linear ${runningIconColor ? "" : statusTone}`}
+                  style={
+                    runningIconColor ? { color: runningIconColor } : undefined
+                  }
+                />
                 <div className="flex items-center font-semibold text-lg tabular-nums">
                   <span
                     aria-label="minutes"

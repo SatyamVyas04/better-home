@@ -84,9 +84,9 @@ export function useFocusTimer() {
     });
 
     if (finishedPhase === "focus") {
-      toast.success("focus session complete — time for a 5m break");
+      toast.success("focus session complete, time for a 5m break");
     } else {
-      toast("break complete — ready to focus");
+      toast("break complete, ready to focus");
     }
   }, [now, setTimer, timer.endAt, timer.phase, timer.status]);
 

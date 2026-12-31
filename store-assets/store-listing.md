@@ -1,4 +1,4 @@
-# Chrome Web Store listing — better-home v2.3.0
+# Chrome Web Store listing: better-home
 
 Copy-paste ready for the Developer Dashboard. Upload with the new screenshots
 (`screenshot-*.png`, 1280×800) and promo tile (`promo-tile-440x280.png`).
@@ -9,7 +9,7 @@ A minimal, delightful new-tab replacement with tasks, quick links, mood calendar
 
 ## Detailed description
 
-Transform every new tab into a calm, focused home base. better-home is a lightweight, privacy-first Chrome extension that replaces your default new tab with a clean, customizable dashboard — everything you need, nothing you don't.
+Transform every new tab into a calm, focused home base. better-home is a lightweight, privacy-first Chrome extension that replaces your default new tab with a clean, customizable dashboard: everything you need, nothing you don't.
 
 WHAT YOU GET
 
@@ -62,21 +62,21 @@ Made with care by @SatyamVyas04
 ## Permission justifications (Developer Dashboard fields)
 
 - **storage**: Saves your tasks, quick links, calendar entries, themes, and settings locally in the browser so they persist between tabs and sessions. No data leaves your device.
-- **bookmarks**: Used only when you click "Import bookmarks" in Quick Links — reads your bookmark tree once to let you pick sites to add. Never read in the background.
+- **bookmarks**: Used only when you click "Import bookmarks" in Quick Links. It reads your bookmark tree once to let you pick sites to add. Never read in the background.
 - **host_permissions (http/https)**: When you add a Quick Link, better-home fetches that URL's favicon and preview metadata (title/description/image) and resolves embeds for services like YouTube, X, and GitHub, so your links look right. Requests happen only for URLs you explicitly add; the extension injects no content scripts and cannot read pages you visit.
 
 ## What's new in v2.3.0
 
 - New Focus Timer widget (15/25/45 min presets, custom time, breaks)
-- Built on WXT — faster startup and a slimmer build (~663 KB, half the previous size)
+- Built on WXT: faster startup and a slimmer build (~663 KB, half the previous size)
 - Richer Quick Links previews and one-click bookmark import
 - Polished first-run experience, empty states, and reduced-motion support
 - Backup upgrades: local folder backups with session restore
 
 ## Screenshot captions (upload order)
 
-1. `screenshot-1-dashboard.png` — Your whole day at a glance: tasks, mood calendar, quick links, and a quote.
-2. `screenshot-2-calendar-mood.png` — Log your day in seconds: mood, work log, and journal.
-3. `screenshot-3-focus-timer.png` — A quiet focus timer, right in the footer.
-4. `screenshot-4-backup.png` — Your data stays yours: local folder backups and restore.
+1. `screenshot-1-dashboard.png`: Your whole day at a glance: tasks, mood calendar, quick links, and a quote.
+2. `screenshot-2-calendar-mood.png`: Log your day in seconds: mood, work log, and journal.
+3. `screenshot-3-focus-timer.png`: A quiet focus timer, right in the footer.
+4. `screenshot-4-backup.png`: Your data stays yours: local folder backups and restore.
 Promo tile: `promo-tile-440x280.png`

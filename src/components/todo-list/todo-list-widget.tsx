@@ -161,8 +161,8 @@ export function TodoList({ fullSize = false }: TodoListProps) {
                         <div className="flex flex-1 items-center justify-center py-8">
                           <p className="text-muted-foreground text-xs lowercase">
                             {hasActiveFilters
-                              ? "no matching tasks — clear filters from the menu above"
-                              : "no tasks yet — type above and press enter"}
+                              ? "no matching tasks"
+                              : "no tasks yet"}
                           </p>
                         </div>
                       )}
@@ -212,8 +212,8 @@ export function TodoList({ fullSize = false }: TodoListProps) {
                           >
                             <p className="text-muted-foreground text-xs lowercase">
                               {hasActiveFilters
-                                ? "no matching tasks — clear filters from the menu above"
-                                : "no tasks yet — type above and press enter"}
+                                ? "no matching tasks"
+                                : "no tasks yet"}
                             </p>
                           </m.div>
                         )}

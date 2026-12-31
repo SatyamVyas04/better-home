@@ -6,7 +6,7 @@
 
 https://github.com/user-attachments/assets/39b9ee4d-2ef4-41a9-99c7-2e432873db2d
 
-[![Version](https://img.shields.io/badge/version-2.3.0-blue?style=flat-square)](https://github.com/SatyamVyas04/better-home/releases)
+[![Version](https://img.shields.io/badge/version-2.3.1-blue?style=flat-square)](https://github.com/SatyamVyas04/better-home/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
@@ -46,10 +46,10 @@ Tasks · Quick Links · Mood Calendar · Focus Timer · Quotes - everything you 
 
 | Widget | Description |
 |--------|-------------|
-| **Tasks** | A lightweight to-do list with groups, starring, sorting, filters, and hold-to-delete — remembered across sessions. Add, check-off, and delete tasks in a snap. |
+| **Tasks** | A lightweight to-do list with groups, starring, sorting, filters, and hold-to-delete, remembered across sessions. Add, check-off, and delete tasks in a snap. |
 | **Quick Links** | One-click bookmarks with auto-fetched favicons and rich link previews. Save your most-visited sites, import your browser bookmarks, and jump to them instantly with drag-and-drop ordering. |
 | **Mood Calendar** | Track how you feel every day with a beautiful, color-coded calendar. Supports quadrimester and full-year views with smooth Motion animations, optional day-number toggle, and inline notes. |
-| **Focus Timer** | A quiet pomodoro-style timer in the footer — set 25:00 or your own minutes, press play, and focus. |
+| **Focus Timer** | A quiet pomodoro-style timer in the footer. Set 25:00 or your own minutes, press play, and focus. |
 | **Quotes** | Rotating quotes in the footer to start the tab on a good note. |
 | **Responsive Layout** | Works seamlessly from ultrawide monitors to small laptops. |
 | **Customizable** | Enable or disable any widget via the extension popup - make it *your* home. |
@@ -63,7 +63,7 @@ Tasks · Quick Links · Mood Calendar · Focus Timer · Quotes - everything you 
 
 ### Chrome Web Store (Recommended)
 
-The fastest way to make better-home your new tab — one click, auto-updates:
+The fastest way to make better-home your new tab. One click, auto-updates:
 
 **[Install better-home from the Chrome Web Store](https://chromewebstore.google.com/detail/better-home/mfjbpiocndfighipkbgoepkikcjkfldi)**
 
@@ -267,7 +267,7 @@ Your shell may not have reloaded the PATH.
 <details>
 <summary><strong>WXT dev server port already in use</strong></summary>
 
-Another process is using WXT's dev server port (3000 by default). WXT automatically picks the next available port and prints it in the terminal — load the `dist/chrome-mv3-dev` folder it points to. To free the port on Linux/macOS:
+Another process is using WXT's dev server port (3000 by default). WXT automatically picks the next available port and prints it in the terminal. Load the `dist/chrome-mv3-dev` folder it points to. To free the port on Linux/macOS:
 
 ```bash
 lsof -ti:3000 | xargs kill -9

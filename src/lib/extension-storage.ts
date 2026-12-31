@@ -15,7 +15,7 @@ type AppStorageListener = (key: string, value: string | null) => void;
 const APP_STORAGE_UPDATED_EVENT = "better-home:storage-updated";
 const pendingChromeWrites = new Set<Promise<unknown>>();
 
-export const APP_VERSION = "2.3.0";
+export const APP_VERSION = "2.3.1";
 
 export interface StorageMigrationState {
   appVersion: string;

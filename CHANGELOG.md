@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.3.1](https://github.com/SatyamVyas04/better-home/compare/v2.3.0...v2.3.1) (2026-12-31)
+
+### Features
+
+* easter eggs for the new year: pinned feel-good videos in quick link seeds, border beam on a "resolutions" todo group using the group's own colors, click to copy quotes, and a progress colored focus timer icon
+
+### Bug Fixes
+
+* remove sloppy em dashes and patronizing empty-state instructions from UI copy
+* focus timer footer no longer shows a rotating slash; the clock icon changes color instead, so nothing shifts layout
+
 ## [2.3.0](https://github.com/SatyamVyas04/better-home/compare/v2.2.0...v2.3.0) (2026-12-30)
 
 ### Features

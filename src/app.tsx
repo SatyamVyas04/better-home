@@ -242,8 +242,7 @@ function App() {
         return (
           <div className="flex flex-1 items-center justify-center">
             <p className="text-muted-foreground text-sm lowercase">
-              no widgets enabled — open the better-home toolbar icon to turn
-              them back on
+              no widgets enabled
             </p>
           </div>
         );

@@ -23,8 +23,6 @@ export const DEFAULT_FOCUS_TIMER_STATE: FocusTimerState = {
   status: "idle",
 };
 
-export const TIMER_SPINNER_FRAMES = ["|", "/", "-", "\\"] as const;
-
 export const BREAK_POPOVER_ASCII_FRAMES = [
   [
     "   ( (     ",
