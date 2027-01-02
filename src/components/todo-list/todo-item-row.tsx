@@ -96,7 +96,7 @@ export function TodoItemRow({
         <div className="ml-0.5 flex w-full -translate-y-px items-center justify-center">
           <Textarea
             className={cn(
-              "mt-0.75 min-h-5 w-full rounded-sm border-0 not-active:bg-transparent! px-1 py-px text-xs leading-3.5 tracking-tight",
+              "mt-0.75 min-h-5 w-full wrap-anywhere rounded-sm border-0 not-active:bg-transparent! px-1 py-px text-xs leading-3.5 tracking-tight",
               isEditing
                 ? "resize-y overflow-auto"
                 : "resize-none overflow-hidden",
